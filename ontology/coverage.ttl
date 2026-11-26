@@ -36,7 +36,7 @@ xlink:Coverage-3 a cov:ClauseCoverage ;
 xlink:Coverage-3-1 a cov:ClauseCoverage ;
     cov:clauseNumber "3.1" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Processing dependencies are the cited publications and the algorithms an application uses. CharMod is https://hiltonroscoe.com/ns/gufo/charmod# and the IRI recommendation is https://hiltonroscoe.com/ns/gufo/iri#. Neither repository has an ontology, so this module does not import them and does not declare their classes. The dependency list is not a cardinality." .
+    cov:nonAxiomatizationRationale "Processing dependencies name other recommendations and the algorithms an application uses. Character classes stay in https://hiltonroscoe.com/ns/gufo/charmod# at eb20dd316ee367580b2c77a4b0e1f0bc94cf0d08. An href that is an IRI is an individual of iri:IRI. This clause's dependency list is not a cardinality on an XLink class." .
 
 xlink:Coverage-3-2 a cov:ClauseCoverage ;
     cov:clauseNumber "3.2" ;
@@ -105,8 +105,8 @@ xlink:Coverage-5-1-4 a cov:ClauseCoverage ;
 
 xlink:Coverage-5-1-5 a cov:ClauseCoverage ;
     cov:clauseNumber "5.1.5" ;
-    cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "The linkbase arc role is an IRI. The IRI owner is https://hiltonroscoe.com/ns/gufo/iri# in repository gufo-rfc3987-iri, which has no ontology. This module does not declare an IRI class. xlink:Linkbase, the document that holds such arcs, is encoded on clause 2.3." .
+    cov:status "encoded" ;
+    cov:addressedBy xlink:linkbaseArcRole .
 
 xlink:Coverage-5-2 a cov:ClauseCoverage ;
     cov:clauseNumber "5.2" ;
@@ -121,12 +121,12 @@ xlink:Coverage-5-3 a cov:ClauseCoverage ;
 xlink:Coverage-5-4 a cov:ClauseCoverage ;
     cov:clauseNumber "5.4" ;
     cov:status "encoded" ;
-    cov:addressedBy xlink:HrefAttribute .
+    cov:addressedBy xlink:HrefAttribute , xlink:hasHref .
 
 xlink:Coverage-5-5 a cov:ClauseCoverage ;
     cov:clauseNumber "5.5" ;
     cov:status "encoded" ;
-    cov:addressedBy xlink:RoleAttribute , xlink:ArcroleAttribute , xlink:TitleAttribute .
+    cov:addressedBy xlink:RoleAttribute , xlink:ArcroleAttribute , xlink:TitleAttribute , xlink:hasRole , xlink:hasArcrole .
 
 xlink:Coverage-5-6-1 a cov:ClauseCoverage ;
     cov:clauseNumber "5.6.1" ;

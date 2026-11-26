@@ -15,9 +15,10 @@
     dc:title "XLink 1.1 citation record"@en ;
     rdfs:comment """
         Edition strings for the references of XLink 1.1, 6 May 2010.
-        citedEdition and modeledEdition differ wherever an ontology exists,
-        so those ontologies are not imported. RFC 3987, CharMod, and XPointer
-        have no ontology, so those publications have no modeledBy.
+        XML Base 2009 is the Second Edition of 28 January 2009, so those
+        strings match and the linking module imports that ontology.
+        RFC 3987 2005 is January 2005. An href uses iri:IRI.
+        CharMod and XPointer are citations. This module declares no class.
     """@en .
 
 xlink:citedXml a markup:ReferencedPublication ;
@@ -36,8 +37,9 @@ xlink:citedNamespaces a markup:ReferencedPublication ;
 
 xlink:citedXmlBase a markup:ReferencedPublication ;
     rdfs:label "XML Base as cited by XLink 1.1"@en ;
-    cit:citedEdition "XML Base (Second Edition). World Wide Web Consortium, 2009. See https://www.w3.org/TR/xmlbase/." ;
-    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+    cit:citedEdition "XML Base (Second Edition), 28 January 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "XLink dates the Second Edition 2009 and points at the undated latest-version IRI. That year is 28 January 2009, modeled at 01ead489206f6b923d4df7862adb85e6eabaf094. ontology/linking.ttl imports https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri. This record does not declare a base-URI quality."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
 
@@ -51,13 +53,19 @@ xlink:citedRfc3986 a markup:ReferencedPublication ;
 
 xlink:citedRfc3987 a markup:ReferencedPublication ;
     rdfs:label "RFC 3987"@en ;
-    cit:citedEdition "RFC 3987: Internationalized Resource Identifiers (IRIs). Internet Engineering Task Force, 2005." ;
-    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/iri# in repository gufo-rfc3987-iri. That repository has no ontology. No modeledBy. No import. No IRI class."@en .
+    cit:citedEdition "RFC 3987, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    rdfs:comment "XLink dates the citation 2005. That is RFC 3987, January 2005, modeled at c67d666232c91486a105a09925b79866298dc233. An href that is an IRI is an individual of iri:IRI. This record declares no IRI class and no URI class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition "RFC 3987, January 2005" .
 
 xlink:citedCharMod a markup:ReferencedPublication ;
     rdfs:label "Character Model fundamentals"@en ;
     cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals. World Wide Web Consortium, 2005. See https://www.w3.org/TR/charmod/." ;
-    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/charmod# in repository gufo-charmod. That repository has no ontology. No modeledBy. No import."@en .
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "gufo-charmod at eb20dd316ee367580b2c77a4b0e1f0bc94cf0d08 models the Recommendation of 15 February 2005. XLink does not redeclare character, glyph, or encoding classes, and this record does not import that ontology. The processing dependency is not a cardinality."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
 
 xlink:citedXPointer a markup:ReferencedPublication ;
     rdfs:label "XPointer Framework and element()"@en ;

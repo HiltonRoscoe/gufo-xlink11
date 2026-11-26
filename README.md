@@ -12,7 +12,7 @@ The pinned edition is XML Linking Language (XLink) Version 1.1, W3C Recommendati
 .\ci\gate.ps1
 ```
 
-The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the spine question list. `cq/linking-cq.ttl` is the phase 2 list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import. `../gufo-citation` supplies the citation vocabulary for `ontology/citations.ttl`.
+The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the spine question list. `cq/linking-cq.ttl` is the phase 2 list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import. `../gufo-citation` supplies the citation vocabulary for `ontology/citations.ttl`. `../gufo-xmlbase` supplies the XML Base import. `../gufo-rfc3987-iri` supplies `iri:IRI`, and `../gufo-rfc3986-uri` is the URI ontology that the IRI ontology imports.
 
 Definitions in the Turtle are original wording. `xlink:specQuote` is declared and unused.
 
@@ -23,8 +23,8 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 references/                    XLink 1.1, 6 May 2010
 ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class
 ontology/foundational-abox.ttl Phase 1 examples. Empty
-ontology/linking.ttl           Phase 2. The link relator, the elements, and traversal
-ontology/linking-abox.ttl      One simple link, its element, and one traversal
+ontology/linking.ttl           Phase 2. Imports XML Base and IRI. The link relator, the elements, and traversal
+ontology/linking-abox.ttl      One simple link, its element, one href IRI, and one traversal
 ontology/alignment.ttl         alignsWith for the document, element, attribute, link, and traversal
 ontology/citations.ttl         Edition record. Not imported by the spine
 ontology/clauses.ttl           Leaf manifest

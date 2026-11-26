@@ -28,19 +28,22 @@ class LinkingGateTest {
 
     @Test
     void linkingPassesTheGlobalGate() throws Exception {
-        var files = List.of(
+        var scanned = List.of(
                 ROOT.resolve("ontology/foundational.ttl"),
                 ROOT.resolve("ontology/linking.ttl"),
                 ROOT.resolve("ontology/linking-abox.ttl"),
                 ROOT.resolve("ontology/alignment.ttl"));
-        for (Path file : files) {
+        String linking = Files.readString(ROOT.resolve("ontology/linking.ttl"), StandardCharsets.UTF_8);
+        assertTrue(linking.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri>"),
+                "XML Base is imported");
+        assertTrue(linking.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/iri#>"),
+                "IRI is imported");
+        for (Path file : scanned) {
             String text = Files.readString(file, StandardCharsets.UTF_8);
             for (String iri : List.of(
                     "https://hiltonroscoe.com/ns/gufo/xml#",
                     "https://hiltonroscoe.com/ns/gufo/xmlns#",
-                    "https://hiltonroscoe.com/ns/gufo/xmlbase#",
                     "https://hiltonroscoe.com/ns/gufo/uri#",
-                    "https://hiltonroscoe.com/ns/gufo/iri#",
                     "https://hiltonroscoe.com/ns/gufo/hytime#",
                     "https://hiltonroscoe.com/ns/gufo/xptr#",
                     "https://hiltonroscoe.com/ns/gufo/charmod#")) {
@@ -52,10 +55,29 @@ class LinkingGateTest {
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();
         assertTrue(openWorld.isEmpty(), "open-world negative does not count: " + openWorld);
 
+        Path spine = ROOT.resolve("ontology/foundational.ttl");
         Path markup = ROOT.resolve("..").resolve("gufo-markup").resolve("ontology").resolve("foundational.ttl")
                 .normalize();
+        Path xmlbase = ROOT.resolve("..").resolve("gufo-xmlbase").resolve("ontology").resolve("base-uri.ttl")
+                .normalize();
+        Path xmlbaseSpine = ROOT.resolve("..").resolve("gufo-xmlbase").resolve("ontology").resolve("foundational.ttl")
+                .normalize();
+        Path iri = ROOT.resolve("..").resolve("gufo-rfc3987-iri").resolve("ontology").resolve("foundational.ttl")
+                .normalize();
+        Path uri = ROOT.resolve("..").resolve("gufo-rfc3986-uri").resolve("ontology").resolve("foundational.ttl")
+                .normalize();
         assertTrue(Files.isRegularFile(markup), "sibling ontology is required and was not found: " + markup);
+        assertTrue(Files.isRegularFile(xmlbase), "sibling ontology is required and was not found: " + xmlbase);
+        assertTrue(Files.isRegularFile(xmlbaseSpine), "sibling ontology is required and was not found: " + xmlbaseSpine);
+        assertTrue(Files.isRegularFile(iri), "sibling ontology is required and was not found: " + iri);
+        assertTrue(Files.isRegularFile(uri), "sibling ontology is required and was not found: " + uri);
 
+        // linking.ttl is loaded first so the reasoner follows its imports.
+        // The spine is mapped here, so this file is not treated as the spine document.
+        var files = List.of(
+                ROOT.resolve("ontology/linking.ttl"),
+                ROOT.resolve("ontology/linking-abox.ttl"),
+                ROOT.resolve("ontology/alignment.ttl"));
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),
                 ROOT.resolve("ontology/coverage.ttl"),
@@ -63,7 +85,12 @@ class LinkingGateTest {
                 ROOT.resolve("ontology/provisions.tsv"));
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
+                new SupportOntology(MARKUP, markup),
+                new SupportOntology(NS, spine),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri", xmlbase),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/xmlbase#", xmlbaseSpine),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/iri#", iri),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/uri#", uri)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());

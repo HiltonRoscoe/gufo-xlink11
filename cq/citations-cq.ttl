@@ -39,18 +39,31 @@ xlink:cq-namespaces-editions-differ a cq:Question ;
         }
         """ .
 
-xlink:cq-xmlbase-editions-differ a cq:Question ;
-    cq:id "xmlbase-editions-differ" ;
+xlink:cq-xmlbase-edition-matches a cq:Question ;
+    cq:id "xmlbase-edition-matches" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
-        SELECT ?cited ?modeled WHERE {
-            ?publication cit:citedEdition ?cited ;
+        SELECT ?edition WHERE {
+            ?publication cit:citedEdition ?edition ;
                 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
-            <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition ?modeled .
-            FILTER ( ?cited != ?modeled )
+            <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition ?edition .
+        }
+        """ .
+
+xlink:cq-iri-edition-matches a cq:Question ;
+    cq:id "iri-edition-matches" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?edition WHERE {
+            ?publication cit:citedEdition ?edition ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> .
+            <https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition ?edition .
         }
         """ .
 

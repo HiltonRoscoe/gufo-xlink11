@@ -1,4 +1,5 @@
 @prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -6,9 +7,9 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xlink#linking-abox> a owl:Ontology ;
-    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink#> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink#linking> ;
     dc:title "XLink examples"@en ;
-    rdfs:comment "One simple link. The element spells the relator and is one resource the relator mediates. Traversal is an event. No URI individual is asserted."@en .
+    rdfs:comment "One simple link. The element spells the relator and is one resource the relator mediates. Traversal is an event. The href value is an iri:IRI individual. No URI class and no base-URI quality are declared."@en .
 
 xlink:recommendation a markup:Recommendation ;
     rdfs:label "XLink 1.1"@en ;
@@ -50,3 +51,11 @@ xlink:sampleType a xlink:TypeAttribute ;
     rdfs:label "type attribute of the sample element"@en ;
     gufo:inheresIn xlink:sampleElement ;
     xlink:hasKeyword xlink:typeSimple .
+
+xlink:sampleIri a iri:IRI ;
+    rdfs:label "sample href IRI"@en .
+
+xlink:sampleHref a xlink:HrefAttribute ;
+    rdfs:label "href attribute of the sample element"@en ;
+    gufo:inheresIn xlink:sampleElement ;
+    xlink:hasHref xlink:sampleIri .

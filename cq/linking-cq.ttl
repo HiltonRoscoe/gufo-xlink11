@@ -54,6 +54,20 @@ xlink:cq-traversal-is-event a cq:Question ;
         }
         """ .
 
+xlink:cq-href-is-iri a cq:Question ;
+    cq:id "href-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        SELECT ?value WHERE {
+            xlink:sampleHref xlink:hasHref ?value .
+            ?value a iri:IRI .
+        }
+        """ .
+
 xlink:cq-recommendation-defines-language a cq:Question ;
     cq:id "recommendation-defines-language" ;
     cq:polarity "positive" ;

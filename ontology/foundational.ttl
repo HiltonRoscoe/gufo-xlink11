@@ -28,24 +28,30 @@
         The dates differ. T2. Citation plus markup:alignsWith. Not imported.
 
         XML Base is cited as the Second Edition, 2009, at the undated latest
-        IRI https://www.w3.org/TR/xmlbase/. gufo-xmlbase at
-        34ca9a910853633d06838c76197cf8bd8397aae5 models
-        "XML Base (Second Edition), 28 January 2009". The dates differ. T2.
-        Citation plus markup:alignsWith. Not imported. This ontology does not
-        declare a base-URI quality. That quality belongs to gufo-xmlbase.
+        IRI https://www.w3.org/TR/xmlbase/. That year is the Recommendation of
+        28 January 2009, modeled by gufo-xmlbase at
+        01ead489206f6b923d4df7862adb85e6eabaf094. The edition strings match.
+        No axiom there is false of XLink. ontology/linking.ttl imports
+        https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri. This ontology does
+        not declare a base-URI quality. That quality is xmlbase:BaseUri.
 
         RFC 3986 is cited as 2005. gufo-rfc3986-uri models
-        "RFC 3986, STD 66, January 2005". The dates differ. T2 for the citation.
-        This ontology does not declare a URI class, so nothing here aligns
-        with uri:URI. The class belongs to gufo-rfc3986-uri. Not imported.
+        "RFC 3986, STD 66, January 2005". This ontology does not declare a
+        URI class and does not import that ontology. The IRI ontology imports
+        it. Nothing here aligns with uri:URI.
 
-        RFC 3987 is cited as 2005. https://hiltonroscoe.com/ns/gufo/iri# in
-        gufo-rfc3987-iri has no ontology. T4. Citation. No IRI class is declared.
-        An href value is an IRI reference and is recorded, not axiomatized.
+        RFC 3987 is cited as 2005. That is RFC 3987, January 2005, modeled by
+        gufo-rfc3987-iri at c67d666232c91486a105a09925b79866298dc233.
+        ontology/linking.ttl imports https://hiltonroscoe.com/ns/gufo/iri#.
+        An href that is an IRI is an individual of iri:IRI. This ontology
+        does not declare an IRI class.
 
         Character Model for the World Wide Web 1.0: Fundamentals is cited as
-        2005 at https://www.w3.org/TR/charmod/. https://hiltonroscoe.com/ns/gufo/charmod#
-        has no ontology. T4. Citation. No character-model class is declared.
+        2005 at https://www.w3.org/TR/charmod/. gufo-charmod at
+        eb20dd316ee367580b2c77a4b0e1f0bc94cf0d08 models the Recommendation of
+        15 February 2005. Citation. This ontology does not redeclare its
+        classes and does not import that ontology. The processing dependency
+        is not a cardinality on an XLink class.
 
         XPointer Framework and the element() scheme are cited as 2003 at
         undated TR IRIs. https://hiltonroscoe.com/ns/gufo/xptr# has no ontology.
