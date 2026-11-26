@@ -1,0 +1,127 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#linking-cq> a owl:Ontology ;
+    dc:title "XLink competency questions"@en ;
+    rdfs:comment "Positive entailments for the sample link, and negatives that the element is not the relator and the arc is not the traversal. An expected count of 0 is not used."@en .
+
+xlink:cq-link-mediates-two a cq:Question ;
+    cq:id "link-mediates-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?resource WHERE {
+            xlink:sampleLink a xlink:Link ;
+                gufo:mediates ?resource .
+            ?resource a xlink:ParticipatingResource .
+        }
+        """ .
+
+xlink:cq-element-spells-link a cq:Question ;
+    cq:id "element-spells-link" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        SELECT ?link WHERE {
+            xlink:sampleElement a xlink:SimpleLinkingElement ;
+                xlink:spells ?link .
+            ?link a xlink:Link .
+        }
+        """ .
+
+xlink:cq-traversal-is-event a cq:Question ;
+    cq:id "traversal-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?event WHERE {
+            ?event a xlink:Traversal .
+            xlink:sampleElement gufo:participatedIn ?event .
+            xlink:sampleRemote gufo:participatedIn ?event .
+        }
+        """ .
+
+xlink:cq-href-is-iri a cq:Question ;
+    cq:id "href-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        SELECT ?value WHERE {
+            xlink:sampleHref xlink:hasHref ?value .
+            ?value a iri:IRI .
+        }
+        """ .
+
+xlink:cq-recommendation-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            xlink:recommendation a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a markup:FormalLanguage .
+        }
+        """ .
+
+xlink:cq-link-not-element a cq:Question ;
+    cq:id "link-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xlink:Link ;
+    cq:right xlink:LinkingElement .
+
+xlink:cq-traversal-not-arc a cq:Question ;
+    cq:id "traversal-not-arc" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xlink:Traversal ;
+    cq:right xlink:Arc .
+
+xlink:cq-simple-not-extended a cq:Question ;
+    cq:id "simple-not-extended" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xlink:SimpleLink ;
+    cq:right xlink:ExtendedLink .
+
+xlink:cq-element-is-not-the-link a cq:Question ;
+    cq:id "element-is-not-the-link" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+        xlink:forbiddenBoth a xlink:Link , xlink:LinkingElement .
+        """ .
+
+xlink:cq-simple-arc-is-outbound a cq:Question ;
+    cq:id "simple-arc-is-outbound" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xlink:hasArc a owl:ObjectProperty .
+        xlink:forbiddenLink a xlink:SimpleLink ;
+            xlink:hasArc xlink:forbiddenArc .
+        xlink:forbiddenArc a xlink:InboundArc .
+        """ .

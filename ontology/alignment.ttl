@@ -1,0 +1,47 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module does not import XML, Namespaces, HyTime,
+# or RFC 3986. XML Base is imported by ontology/linking.ttl, so the
+# document and the element are subclasses there, not alignments.
+# markup:alignsWith is the markup property. It is not redeclared here.
+# A triple here is not rdfs:subClassOf. No local class is a URI, an IRI,
+# or a base URI.
+
+<https://hiltonroscoe.com/ns/gufo/xlink#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink#> ;
+    dc:title "XLink alignment"@en ;
+    rdfs:comment """
+        Same idea, cited edition is not the modeled edition.
+        The document, the element, and the attribute align with XML 1.0.
+        The element also aligns with a namespace-well-formed element, and
+        the attribute with an ordinary attribute. The namespace aligns with
+        an XML namespace. The link relator aligns with the HyTime anchor
+        relator, not with hytime:Link. Traversal aligns with HyTime link
+        traversal. None of these is a subclass. XML Base is not in this
+        module: the year 2009 is the Second Edition of 28 January 2009,
+        and the linking module imports it.
+    """@en .
+
+xlink:XLinkDocument markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+
+xlink:XLinkElement markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Element> ,
+    <https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceWellFormedElement> .
+
+xlink:XLinkAttribute markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Attribute> ,
+    <https://hiltonroscoe.com/ns/gufo/xmlns#OrdinaryAttribute> .
+
+xlink:XLinkNamespace markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xmlns#XMLNamespace> .
+
+xlink:Link markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/hytime#HyperlinkAnchorRelator> .
+
+xlink:Traversal markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/hytime#LinkTraversal> .
