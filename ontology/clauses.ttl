@@ -1,0 +1,279 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#clauses> a owl:Ontology ;
+    dc:title "XLink 1.1 clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XML Linking Language (XLink) Version 1.1, 6 May 2010. Numbers follow the recommendation. Extractor section ids are in ontology/extracted-manifest.txt. Not part of the reasoned ontology."@en .
+
+xlink:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Origin and Goals" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-1 .
+
+xlink:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "XLink Concepts" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Links and Resources" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-2 .
+
+xlink:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Arcs, Traversal, and Behavior" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-2 .
+
+xlink:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Resources in Relation to the Physical Location of a Linking Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-2 .
+
+xlink:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "XLink Processing and Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Processing Dependencies" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-3 .
+
+xlink:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Markup Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-3 .
+
+xlink:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Application Conformance" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-3 .
+
+xlink:Clause-3-3-1 a cov:Clause ;
+    cov:clauseNumber "3.3.1" ;
+    cov:clauseTitle "Full Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-3-3 .
+
+xlink:Clause-3-3-2 a cov:Clause ;
+    cov:clauseNumber "3.3.2" ;
+    cov:clauseTitle "Simple Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-3-3 .
+
+xlink:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "XLink Markup Design" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "XLink Attribute Usage Patterns" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-4 .
+
+xlink:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "XLink Element Type Relationships" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-4 .
+
+xlink:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Attribute Value Defaulting" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-4 .
+
+xlink:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Integrating XLink Usage with Other Markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-4 .
+
+xlink:Clause-4-5 a cov:Clause ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Using XLink with Legacy Markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-4 .
+
+xlink:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "XLink Elements and Attributes" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Extended Links" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-1-1 a cov:Clause ;
+    cov:clauseNumber "5.1.1" ;
+    cov:clauseTitle "Local Resources for an Extended Link" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-1 .
+
+xlink:Clause-5-1-2 a cov:Clause ;
+    cov:clauseNumber "5.1.2" ;
+    cov:clauseTitle "Remote Resources for an Extended Link" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-1 .
+
+xlink:Clause-5-1-3 a cov:Clause ;
+    cov:clauseNumber "5.1.3" ;
+    cov:clauseTitle "Traversal Rules for an Extended Link" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-1 .
+
+xlink:Clause-5-1-4 a cov:Clause ;
+    cov:clauseNumber "5.1.4" ;
+    cov:clauseTitle "Titles for Extended Links, Locators, and Arcs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-1 .
+
+xlink:Clause-5-1-5 a cov:Clause ;
+    cov:clauseNumber "5.1.5" ;
+    cov:clauseTitle "Locating Linkbases" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-1 .
+
+xlink:Clause-5-2 a cov:Clause ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Simple Links" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-3 a cov:Clause ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "XLink Element Type Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-4 a cov:Clause ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Locator Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-5 a cov:Clause ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "Semantic Attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-6 a cov:Clause ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "Behavior Attributes" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-5-6-1 a cov:Clause ;
+    cov:clauseNumber "5.6.1" ;
+    cov:clauseTitle "show Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-6 .
+
+xlink:Clause-5-6-2 a cov:Clause ;
+    cov:clauseNumber "5.6.2" ;
+    cov:clauseTitle "actuate Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5-6 .
+
+xlink:Clause-5-7 a cov:Clause ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "Traversal Attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-5 .
+
+xlink:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-A-1 a cov:Clause ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-A .
+
+xlink:Clause-A-2 a cov:Clause ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Non-Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xlink:Clause-A .
+
+xlink:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Sample DTD" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Sample XML Schema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Sample RELAX NG Grammar" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xlink:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Changes from XLink 1.0" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .

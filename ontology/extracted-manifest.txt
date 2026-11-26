@@ -1,0 +1,54 @@
+FILE references/REC-xlink11-20100506.html
+SECTIONS
+xml-linking-language-xlink-version-1-1		  XML Linking Language (XLink) Version 1.1
+w3c-recommendation-06-may-2010	xml-linking-language-xlink-version-1-1	  W3C Recommendation 06 May 2010
+abstract	xml-linking-language-xlink-version-1-1	  Abstract
+status-of-this-document	xml-linking-language-xlink-version-1-1	  Status of this Document
+table-of-contents	xml-linking-language-xlink-version-1-1	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xml-linking-language-xlink-version-1-1	  1 Introduction
+1-1-origin-and-goals	1-introduction	  1.1 Origin and Goals
+2-xlink-concepts	xml-linking-language-xlink-version-1-1	  2 XLink Concepts
+2-1-links-and-resources	2-xlink-concepts	  2.1 Links and Resources
+dt-hyperlink	2-xlink-concepts	  2.2 Arcs, Traversal, and Behavior
+dt-arc	2-xlink-concepts	  2.3 Resources in Relation to the Physical Location of a Linking Element
+dt-linkbase	xml-linking-language-xlink-version-1-1	  3 XLink Processing and Conformance
+dt-must	dt-linkbase	  3.1 Processing Dependencies
+3-2-markup-conformance	dt-linkbase	  3.2 Markup Conformance
+3-3-application-conformance	dt-linkbase	  3.3 Application Conformance
+3-3-1-full-conformance	3-3-application-conformance	  3.3.1 Full Conformance
+3-3-2-simple-conformance	3-3-application-conformance	  3.3.2 Simple Conformance
+4-xlink-markup-design	xml-linking-language-xlink-version-1-1	  4 XLink Markup Design
+4-1-xlink-attribute-usage-patterns	4-xlink-markup-design	  4.1 XLink Attribute Usage Patterns
+4-2-xlink-element-type-relationships	4-xlink-markup-design	  4.2 XLink Element Type Relationships
+4-3-attribute-value-defaulting	4-xlink-markup-design	  4.3 Attribute Value Defaulting
+4-4-integrating-xlink-usage-with-other-markup	4-xlink-markup-design	  4.4 Integrating XLink Usage with Other Markup
+4-5-using-xlink-with-legacy-markup	4-xlink-markup-design	  4.5 Using XLink with Legacy Markup
+5-xlink-elements-and-attributes	xml-linking-language-xlink-version-1-1	  5 XLink Elements and Attributes
+5-1-extended-links-extended-type-element	5-xlink-elements-and-attributes	  5.1 Extended Links ( extended -Type Element)
+d0e1236	5-1-extended-links-extended-type-element	  5.1.1 Local Resources for an Extended Link ( resource -Type Element)
+d0e1325	5-1-extended-links-extended-type-element	  5.1.2 Remote Resources for an Extended Link ( locator -Type Element)
+d0e1447	5-1-extended-links-extended-type-element	  5.1.3 Traversal Rules for an Extended Link ( arc -Type Element)
+d0e1688	5-1-extended-links-extended-type-element	  5.1.4 Titles for Extended Links, Locators, and Arcs ( title -Type Element)
+d0e1775	5-1-extended-links-extended-type-element	  5.1.5 Locating Linkbases (Special Arc Role)
+d0e1876	5-xlink-elements-and-attributes	  5.2 Simple Links ( simple -Type Element)
+d0e2053	5-xlink-elements-and-attributes	  5.3 XLink Element Type Attribute ( type )
+d0e2139	5-xlink-elements-and-attributes	  5.4 Locator Attribute ( href )
+d0e2255	5-xlink-elements-and-attributes	  5.5 Semantic Attributes ( role ,  arcrole , and  title )
+d0e2362	5-xlink-elements-and-attributes	  5.6 Behavior Attributes ( show  and  actuate )
+d0e2437	d0e2362	  5.6.1  show  Attribute
+cn-show-value	d0e2362	  5.6.2  actuate  Attribute
+cn-actuate-value	5-xlink-elements-and-attributes	  5.7 Traversal Attributes ( label ,  from , and  to )
+cn-fromto-values	xml-linking-language-xlink-version-1-1	  A References
+a-1-normative-references	cn-fromto-values	  A.1 Normative References
+CharMod	cn-fromto-values	  A.2 Non-Normative References
+ruby	xml-linking-language-xlink-version-1-1	  B Sample DTD (Non-Normative)
+c-sample-xml-schema-non-normative	xml-linking-language-xlink-version-1-1	  C Sample XML Schema (Non-Normative)
+d-sample-relax-ng-grammar-non-normative	xml-linking-language-xlink-version-1-1	  D Sample RELAX NG Grammar (Non-Normative)
+e-changes-from-xlink-1-0-non-normative	xml-linking-language-xlink-version-1-1	  E Changes from XLink 1.0 (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+5-1-extended-links-extended-type-element	REQUIRED	<!ELEMENT courseload ((tooltip|person|course|gpa|go)*)> <!ATTLIST courseload xmlns:xlink CDATA #FIXED "http://www.w3.org/1999/xlink" xlink:type (extended) #FIXED "extended" xlink:role CDATA #IMPLIED xlink:title CDATA #IMPLIED> <!ELEMENT tooltip ANY> <!ATTLIST tooltip xlink:type (title) #FIXED "title" xml:lang CDATA #IMPLIED> <!ELEMENT person EMPTY> <!ATTLIST person xlink:type (locator) #FIXED "locator" xlink:href CDATA #REQUIRED xlink:role CDATA #IMPLIED xlink:title CDATA #IMPLIED xlink:label NMTOKEN #IMPLIED> <!ELEMENT course EMPTY> <!ATTLIST course xlink:type (locator) #FIXED "locator" xlink:href CDATA #REQUIRED xlink:role CDATA #FIXED "http://www.example.com/linkprops/course" xlink:title CDATA #IMPLIED xlink:label NMTOKEN #IMPLIED> <!-- GPA = "grade point average" --> <!ELEMENT gpa ANY> <!ATTLIST gpa xlink:type (resource) #FIXED "resource" xlink:role CDATA #FIXED "http://www.example.com/linkprops/gpa" xlink:title CDATA #IMPLIED xlink:label NMTOKEN #IMPLIED> <!ELEMENT go EMPTY> <!ATTLIST go xlink:type (arc) #FIXED "arc" xlink:arcrole CDATA #IMPLIED xlink:title CDATA #IMPLIED xlink:show (new |replace |embed |other |none) #IMPLIED xlink:actuate (onLoad |onRequest |other |none) #IMPLIED xlink:from NMTOKEN #IMPLIED xlink:to NMTOKEN #IMPLIED> Following is how XML elements using these declarations might look.
+d0e1775	REQUIRED	Example: Annotating a Specification Following is a non-normative set of declarations for an extended link that specializes in providing linkbase arcs: <!ELEMENT basesloaded ((startrsrc|linkbase|load)*)> <!ATTLIST basesloaded xlink:type (extended) #FIXED "extended"> <!ELEMENT startrsrc EMPTY> <!ATTLIST startrsrc xlink:type (locator) #FIXED "locator" xlink:href CDATA #REQUIRED xlink:label NMTOKEN #IMPLIED> <!ELEMENT linkbase EMPTY> <!ATTLIST linkbase xlink:type (locator) #FIXED "locator" xlink:href CDATA #REQUIRED xlink:label NMTOKEN #IMPLIED> <!ELEMENT load EMPTY> <!ATTLIST load xlink:type (arc) #FIXED "arc" xlink:arcrole CDATA #FIXED "http://www.w3.org/1999/xlink/properties/linkbase" xlink:actuate (onLoad |onRequest |other |none) #IMPLIED xlink:from NMTOKEN #IMPLIED xlink:to NMTOKEN #IMPLIED> Following is how an XML element using these declarations might look.
+d0e2139	REQUIRED	<!ATTLIST simplelink xlink:href CDATA #REQUIRED ...>
+ruby	REQUIRED	<!ENTITY % showActuate "xlink:show (new |replace |embed |other |none) #IMPLIED xlink:actuate (onLoad |onRequest |other |none) #IMPLIED"> <!ENTITY % simpleAttrs 'xlink:type (simple) "simple" xlink:href CDATA #IMPLIED xlink:role CDATA #IMPLIED xlink:arcrole CDATA #IMPLIED xlink:title CDATA #IMPLIED %showActuate;'> <!ELEMENT simple ANY> <!ATTLIST simple xmlns:xlink CDATA #FIXED "http://www.w3.org/1999/xlink" %simpleAttrs;> <!ENTITY % extendedContent.extras ""> <!ENTITY % extendedModel "(title|resource|locator|arc %extendedContent.extras;)*"> <!ENTITY % extendedAttrs 'xlink:type (extended) #FIXED "extended" xlink:role CDATA #IMPLIED xlink:title CDATA #IMPLIED'> <!ELEMENT extended (%extendedModel;)> <!ATTLIST extended xmlns:xlink CDATA #FIXED "http://www.w3.org/1999/xlink" %extendedAttrs;> <!ENTITY % titleAttrs 'xlink:type (title) #FIXED "title" xml:lang CDATA #IMPLIED'> <!ELEMENT title ANY> <!-- xml:lang is not required, but provides much of the motivation for title elements in addition to attributes, and so is provided here for convenience --> <!ATTLIST title %titleAttrs;> <!ENTITY % resourceAttrs 'xlink:type (resource) #FIXED "resource" xlink:role CDATA #IMPLIED xlink:title CDATA #IMPLIED xlink:label NMTOKEN #IMPLIED'> <!ELEMENT resource ANY> <!ATTLIST resource %resourceAttrs;> <!ENTITY % locatorAttrs 'xlink:type (locator) #FIXED "locator" xlink:href CDATA #REQUIRED xlink:role CDATA #IMPLIED xlink:title CDATA #IMPLIED xlink:label NMTOKEN #IMPLIED'> <!ELEMENT locator (title*)> <!-- label is not required, but locators have no particular XLink function if they are not labeled --> <!ATTLIST locator %locatorAttrs;> <!ENTITY % arcAttrs 'xlink:type (arc) #FIXED "arc" xlink:arcrole CDATA #IMPLIED xlink:title CDATA #IMPLIED xlink:from NMTOKEN #IMPLIED xlink:to NMTOKEN #IMPLIED %showActuate;'> <!ELEMENT arc (title*)> <!-- from and to have default behavior when values are missing --> <!ATTLIST arc %arcAttrs;>

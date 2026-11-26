@@ -1,0 +1,52 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#linking-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink#> ;
+    dc:title "XLink examples"@en ;
+    rdfs:comment "One simple link. The element spells the relator and is one resource the relator mediates. Traversal is an event. No URI individual is asserted."@en .
+
+xlink:recommendation a markup:Recommendation ;
+    rdfs:label "XLink 1.1"@en ;
+    markup:defines xlink:xlinkLanguage .
+
+xlink:xlinkLanguage a xlink:XLinkLanguage .
+
+xlink:xlinkNamespace a xlink:XLinkNamespace ;
+    rdfs:label "XLink namespace"@en .
+
+xlink:sampleDocument a xlink:XLinkDocument ;
+    rdfs:label "sample document"@en .
+
+xlink:sampleElement a xlink:SimpleLinkingElement ;
+    rdfs:label "sample simple linking element"@en ;
+    xlink:spells xlink:sampleLink .
+
+xlink:sampleRemote a xlink:RemoteResource ;
+    rdfs:label "sample remote resource"@en .
+
+xlink:sampleLink a xlink:SimpleLink , xlink:Hyperlink ;
+    rdfs:label "sample simple link"@en ;
+    gufo:mediates xlink:sampleElement , xlink:sampleRemote ;
+    xlink:hasArc xlink:sampleArc .
+
+xlink:sampleArc a xlink:OutboundArc ;
+    rdfs:label "sample outbound arc"@en .
+
+xlink:sampleTraversal a xlink:Traversal ;
+    rdfs:label "sample traversal"@en ;
+    xlink:follows xlink:sampleArc ;
+    xlink:startsFrom xlink:sampleElement ;
+    xlink:endsAt xlink:sampleRemote .
+
+xlink:sampleElement gufo:participatedIn xlink:sampleTraversal .
+xlink:sampleRemote gufo:participatedIn xlink:sampleTraversal .
+
+xlink:sampleType a xlink:TypeAttribute ;
+    rdfs:label "type attribute of the sample element"@en ;
+    gufo:inheresIn xlink:sampleElement ;
+    xlink:hasKeyword xlink:typeSimple .

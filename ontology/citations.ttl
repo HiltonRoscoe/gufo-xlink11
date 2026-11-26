@@ -1,0 +1,95 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module does not import XML, Namespaces, XML Base, RFC 3986, HyTime,
+# or https://hiltonroscoe.com/ns/gufo/xlink#.
+# It declares no domain class, no URI class, and no base-URI quality.
+
+<https://hiltonroscoe.com/ns/gufo/xlink#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XLink 1.1 citation record"@en ;
+    rdfs:comment """
+        Edition strings for the references of XLink 1.1, 6 May 2010.
+        citedEdition and modeledEdition differ wherever an ontology exists,
+        so those ontologies are not imported. RFC 3987, CharMod, and XPointer
+        have no ontology, so those publications have no modeledBy.
+    """@en .
+
+xlink:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by XLink 1.1"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition). World Wide Web Consortium, 2008. See https://www.w3.org/TR/REC-xml/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xlink:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 as cited by XLink 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition). World Wide Web Consortium, 2009. See https://www.w3.org/TR/REC-xml-names/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xlink:citedXmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base as cited by XLink 1.1"@en ;
+    cit:citedEdition "XML Base (Second Edition). World Wide Web Consortium, 2009. See https://www.w3.org/TR/xmlbase/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+xlink:citedRfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986 as cited by XLink 1.1"@en ;
+    cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax. Internet Engineering Task Force, 2005." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "The modeled edition is January 2005. The strings differ, so the URI ontology is not imported. This record declares no URI class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+xlink:citedRfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987: Internationalized Resource Identifiers (IRIs). Internet Engineering Task Force, 2005." ;
+    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/iri# in repository gufo-rfc3987-iri. That repository has no ontology. No modeledBy. No import. No IRI class."@en .
+
+xlink:citedCharMod a markup:ReferencedPublication ;
+    rdfs:label "Character Model fundamentals"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals. World Wide Web Consortium, 2005. See https://www.w3.org/TR/charmod/." ;
+    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/charmod# in repository gufo-charmod. That repository has no ontology. No modeledBy. No import."@en .
+
+xlink:citedXPointer a markup:ReferencedPublication ;
+    rdfs:label "XPointer Framework and element()"@en ;
+    cit:citedEdition "XPointer Framework and XPointer element() Scheme. World Wide Web Consortium, 2003. See https://www.w3.org/TR/xptr-framework/ and https://www.w3.org/TR/xptr-element/." ;
+    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/xptr# in repository gufo-xpointer. That repository has no ontology. No modeledBy. No import. No XPointer class."@en .
+
+xlink:citedRfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023: XML Media Types. Internet Engineering Task Force, 2001." ;
+    rdfs:comment "gufo-rfc7303-xmlmedia tracks RFC 7303, a different document. No modeledBy. No import."@en .
+
+xlink:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels. Internet Engineering Task Force, 1997." .
+
+xlink:citedHyTime a markup:ReferencedPublication ;
+    rdfs:label "HyTime as cited by XLink 1.1"@en ;
+    cit:citedEdition "ISO/IEC 10744-1992 (E), and Extended Facilities Annex, 1996." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/hytime#> ;
+    rdfs:comment "The modeled ontology is the 1997 edition. The strings differ, so HyTime is not imported. The link relator aligns with hytime:HyperlinkAnchorRelator, not with hytime:Link."@en .
+
+<https://hiltonroscoe.com/ns/gufo/hytime#> cit:modeledEdition "ISO/IEC 10744:1997" .
+
+xlink:citedXLink10 a markup:ReferencedPublication ;
+    rdfs:label "XLink 1.0"@en ;
+    cit:citedEdition "XML Linking Language (XLink) Version 1.0. W3C Recommendation 27 June 2001." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xlink#> ;
+    rdfs:comment "This ontology models XLink 1.1. The strings differ, so 1.0 is not a second ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#> cit:modeledEdition "XML Linking Language (XLink) Version 1.1, 6 May 2010" .
+
+xlink:citedRelaxNg a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 19757-2"@en ;
+    cit:citedEdition "ISO/IEC 19757-2:2008. Information technology — Document Schema Definition Language (DSDL) — Part 2: Regular-grammar-based validation — RELAX NG." ;
+    rdfs:comment "The sample grammar in Appendix D is non-normative. No RELAX NG class is declared."@en .

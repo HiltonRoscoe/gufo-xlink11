@@ -1,0 +1,78 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XLink 1.1 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for XML Linking Language (XLink) Version 1.1,
+        W3C Recommendation 6 May 2010. gUFO and markup are imported.
+        No other ontology is imported. No domain class is declared.
+        Domain classes are in ontology/linking.ttl. This spine stays class-free.
+
+        Reference rows, before any domain axiom. Edition strings match only
+        when they name the same document, the same edition, and the same date.
+        An undated latest-version IRI does not match a dated edition.
+
+        XML 1.0 is cited as the Fifth Edition, 2008, at the undated latest
+        IRI https://www.w3.org/TR/REC-xml/. gufo-xml1.0 models
+        "XML 1.0 Fifth Edition, 26 November 2008". The dates differ. T2.
+        Citation plus markup:alignsWith. Not imported. Not a subclass.
+
+        Namespaces in XML 1.0 is cited as the Third Edition, 2009, at the
+        undated latest IRI https://www.w3.org/TR/REC-xml-names/.
+        gufo-xmlns models "Namespaces in XML 1.0 Third Edition, 8 December 2009".
+        The dates differ. T2. Citation plus markup:alignsWith. Not imported.
+
+        XML Base is cited as the Second Edition, 2009, at the undated latest
+        IRI https://www.w3.org/TR/xmlbase/. gufo-xmlbase at
+        34ca9a910853633d06838c76197cf8bd8397aae5 models
+        "XML Base (Second Edition), 28 January 2009". The dates differ. T2.
+        Citation plus markup:alignsWith. Not imported. This ontology does not
+        declare a base-URI quality. That quality belongs to gufo-xmlbase.
+
+        RFC 3986 is cited as 2005. gufo-rfc3986-uri models
+        "RFC 3986, STD 66, January 2005". The dates differ. T2 for the citation.
+        This ontology does not declare a URI class, so nothing here aligns
+        with uri:URI. The class belongs to gufo-rfc3986-uri. Not imported.
+
+        RFC 3987 is cited as 2005. https://hiltonroscoe.com/ns/gufo/iri# in
+        gufo-rfc3987-iri has no ontology. T4. Citation. No IRI class is declared.
+        An href value is an IRI reference and is recorded, not axiomatized.
+
+        Character Model for the World Wide Web 1.0: Fundamentals is cited as
+        2005 at https://www.w3.org/TR/charmod/. https://hiltonroscoe.com/ns/gufo/charmod#
+        has no ontology. T4. Citation. No character-model class is declared.
+
+        XPointer Framework and the element() scheme are cited as 2003 at
+        undated TR IRIs. https://hiltonroscoe.com/ns/gufo/xptr# has no ontology.
+        T4. Citation. No XPointer class is declared.
+
+        RFC 3023 (2001) is the cited XML media-type document. gufo-rfc7303-xmlmedia
+        tracks RFC 7303, a different document. Citation only. Not imported.
+
+        HyTime is cited as ISO/IEC 10744-1992 and the Extended Facilities
+        Annex of 1996. gufo-hytime models ISO/IEC 10744:1997. The editions
+        differ. T2. Citation plus markup:alignsWith on the link relator and
+        on traversal. Not imported. hytime:Link is not the relator.
+
+        XLink 1.0 (27 June 2001) is the document this recommendation supersedes.
+        This ontology models 1.1. The strings differ. Citation. Not a second ontology.
+
+        RFC 2119 (1997) defines the requirement keywords. Citation only.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xlink:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xlink:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
