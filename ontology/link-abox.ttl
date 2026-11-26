@@ -1,0 +1,71 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples. This module does not import XML Base, the URI ontology, or the citation vocabulary.
+# It states no URI individual and no base-URI quality.
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#link-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink11#link> ;
+    dc:title "XLink 1.1 examples"@en ;
+    rdfs:comment """
+        One recommendation, one simple link, and one extended link.
+        Each linking element spells a relator and is not that relator.
+        The locator attribute is a mode of the simple element.
+        No URI individual is asserted.
+    """@en .
+
+xlink:xlink11Recommendation a markup:Recommendation ;
+    rdfs:label "XML Linking Language (XLink) Version 1.1"@en ;
+    markup:defines xlink:xlinkLanguage .
+
+xlink:xlinkLanguage a xlink:XLinkLanguage ;
+    rdfs:label "the XLink 1.1 language"@en .
+
+xlink:sampleRemote a xlink:RemoteResource ;
+    rdfs:label "remote resource of the sample simple link"@en .
+
+xlink:sampleSimpleLink a xlink:SimpleLink ;
+    gufo:mediates xlink:sampleSimpleElement , xlink:sampleRemote ;
+    rdfs:label "sample simple link"@en .
+
+xlink:sampleSimpleElement a xlink:SimpleLinkingElement ;
+    xlink:spells xlink:sampleSimpleLink ;
+    xlink:indicatesRemote xlink:sampleRemote ;
+    gufo:participatedIn xlink:sampleTraversal ;
+    rdfs:label "sample simple linking element"@en .
+
+xlink:sampleRemote gufo:participatedIn xlink:sampleTraversal .
+
+xlink:sampleTraversal a xlink:Traversal ;
+    rdfs:label "traversal of the sample simple link"@en .
+
+xlink:sampleType a xlink:TypeAttribute ;
+    gufo:inheresIn xlink:sampleSimpleElement ;
+    xlink:hasElementType xlink:typeSimple ;
+    rdfs:label "type attribute of the sample simple element"@en .
+
+xlink:sampleHref a xlink:HrefAttribute ;
+    gufo:inheresIn xlink:sampleSimpleElement ;
+    rdfs:label "href attribute of the sample simple element"@en .
+
+xlink:sampleExtendedLink a xlink:ExtendedLink ;
+    gufo:mediates xlink:sampleResourceElement , xlink:sampleExtendedRemote ;
+    rdfs:label "sample extended link"@en .
+
+xlink:sampleExtendedElement a xlink:ExtendedLinkingElement ;
+    xlink:spells xlink:sampleExtendedLink ;
+    rdfs:label "sample extended linking element"@en .
+
+xlink:sampleResourceElement a xlink:ResourceElement ;
+    rdfs:label "local resource element of the sample extended link"@en .
+
+xlink:sampleExtendedRemote a xlink:RemoteResource ;
+    rdfs:label "remote resource of the sample extended link"@en .
+
+xlink:sampleLocator a xlink:LocatorElement ;
+    xlink:indicatesRemote xlink:sampleExtendedRemote ;
+    rdfs:label "locator of the sample extended link"@en .

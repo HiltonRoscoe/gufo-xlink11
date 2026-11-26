@@ -1,0 +1,62 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#citations-cq> a owl:Ontology ;
+    rdfs:comment "Positive checks that the cited edition strings differ from the modeled edition strings. The absence of an import is a file check, not an open-world question."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-xmlbase-editions> a cq:Question ;
+    cq:id "xmlbase-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xlink:citedXmlBase cit:citedEdition ?cited ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+          <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+          FILTER (?cited != "XML Base (Second Edition), 28 January 2009")
+          FILTER CONTAINS(?cited, "http://www.w3.org/TR/xmlbase/")
+          FILTER (!CONTAINS(?cited, "28 January 2009"))
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-xml-editions> a cq:Question ;
+    cq:id "xml-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xlink:citedXml cit:citedEdition ?cited ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+          <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+          FILTER (?cited != "XML 1.0 Fifth Edition, 26 November 2008")
+          FILTER CONTAINS(?cited, "http://www.w3.org/TR/REC-xml/")
+          FILTER (!CONTAINS(?cited, "26 November 2008"))
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-xmlns-editions> a cq:Question ;
+    cq:id "xmlns-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xlink:citedNamespaces cit:citedEdition ?cited ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+          <https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+          FILTER (?cited != "Namespaces in XML 1.0 Third Edition, 8 December 2009")
+          FILTER CONTAINS(?cited, "http://www.w3.org/TR/REC-xml-names/")
+          FILTER (!CONTAINS(?cited, "8 December 2009"))
+        }
+        """ .

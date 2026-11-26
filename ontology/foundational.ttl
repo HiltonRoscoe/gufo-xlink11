@@ -1,0 +1,84 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XLink 1.1 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for XML Linking Language (XLink) Version 1.1,
+        W3C Recommendation, 6 May 2010.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Classes are in ontology/link.ttl.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xlink:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+
+        Reference rows, fixed before any domain axiom. Queue edges are not imports.
+        The cited edition is the bibliographic entry in Appendix A.
+        A latest-version IRI does not make the edition strings match.
+
+        XML 1.0. Appendix A.1 cites "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+        World Wide Web Consortium, 2008, at the undated latest-version IRI
+        http://www.w3.org/TR/REC-xml/. It does not name 26 November 2008.
+        gUFO-XML models XML 1.0 Fifth Edition, 26 November 2008.
+        T2. Citation in ontology/citations.ttl. Not an import. Not a subclass.
+        The linking element aligns with the XML element. It is not that class.
+
+        Namespaces in XML 1.0. Appendix A.1 cites "Namespaces in XML 1.0 (Third Edition)",
+        World Wide Web Consortium, 2009, at the undated latest-version IRI
+        http://www.w3.org/TR/REC-xml-names/. It does not name 8 December 2009.
+        gUFO-XMLNS models Namespaces in XML 1.0 Third Edition, 8 December 2009.
+        T2. Citation. Not an import. Not a subclass. No expanded-name class is declared here.
+
+        XML Base. Appendix A.1 cites "XML Base (Second Edition)",
+        World Wide Web Consortium, 2009, at the undated latest-version IRI
+        http://www.w3.org/TR/xmlbase/. The anchor and the parenthetical See
+        both use that undated IRI. The entry does not name 28 January 2009.
+        https://hiltonroscoe.com/ns/gufo/xmlbase# models XML Base (Second Edition),
+        28 January 2009. The strings do not match. Latest version is not a match.
+        T2. Citation in ontology/citations.ttl. markup:alignsWith in ontology/alignment.ttl.
+        This spine does not import https://hiltonroscoe.com/ns/gufo/xmlbase#.
+        The base-URI quality stays xmlbase:BaseUri. This ontology does not declare it,
+        does not subclass it, and does not subclass https://hiltonroscoe.com/ns/gufo/uri#URI.
+
+        RFC 3986, 2005, at http://www.ietf.org/rfc/rfc3986.txt, is the same document
+        https://hiltonroscoe.com/ns/gufo/uri# models (STD 66, January 2005).
+        The locator value is a legacy extended IRI, whose extra characters fall
+        outside the URI grammar, so uri:URI is not the class of that value.
+        T4 for the value. This ontology does not import the URI ontology and
+        does not declare a URI class.
+
+        RFC 3987, 2005, is the IRI citation. The locator value is a legacy extended
+        IRI, not an IRI. https://hiltonroscoe.com/ns/gufo/iri# declares no LEIRI class.
+        T4. Not an import. No IRI class is declared here.
+
+        Legacy extended IRIs, the undated W3C Note at http://www.w3.org/TR/leiri/.
+        T4. Citation. No LEIRI class.
+
+        Charmod Fundamentals, 2005, at the undated latest-version IRI
+        http://www.w3.org/TR/charmod/. gUFO-Charmod models the Recommendation of
+        15 February 2005. T2. Citation. Not an import.
+
+        XML Information Set, 2004, at the undated latest-version IRI
+        http://www.w3.org/TR/xml-infoset/. The modeled edition is the Second Edition
+        of 4 February 2004. T2. Citation. An information item is not declared here.
+        A missing class of that owner is not imported under another name.
+
+        RFC 3023, RFC 2119, and the two XPointer Recommendations are citations.
+        No class is taken from them. HyTime is the non-normative 1992 citation.
+        gUFO-HyTime models ISO/IEC 10744:1997. T2. Not an import.
+        XLink 1.0, 27 June 2001, is an earlier edition. T2. Not a second language.
+    """@en .
+
+xlink:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,31 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xlink11#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XLink 1.1 Phase 1 competency questions"@en ;
+    rdfs:comment "Phase 1 asks only that the spine imports gUFO and markup. The absence of a domain class, and the absence of an XML Base import, are checks of this module, not open-world questions."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xlink11#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xlink11#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .

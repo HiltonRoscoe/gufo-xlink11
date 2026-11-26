@@ -1,0 +1,89 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#link-cq> a owl:Ontology ;
+    rdfs:comment "Competency questions for the link module. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used on an entailment."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-simple-link> a cq:Question ;
+    cq:id "simple-link-mediates-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          xlink:sampleSimpleLink a xlink:Link ;
+            gufo:mediates xlink:sampleSimpleElement , xlink:sampleRemote .
+          xlink:sampleSimpleElement a xlink:ParticipatingResource .
+          xlink:sampleRemote a xlink:ParticipatingResource .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-element-spells> a cq:Question ;
+    cq:id "element-spells-link" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        ASK {
+          xlink:sampleSimpleElement a xlink:LinkingElement ;
+            xlink:spells xlink:sampleSimpleLink .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-traversal-event> a cq:Question ;
+    cq:id "traversal-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xlink:sampleTraversal a xlink:Traversal , gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-href-aligns> a cq:Question ;
+    cq:id "href-aligns-base-calculation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          xlink:HrefResolution markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlbase#BaseUriCalculation> .
+          xlink:LinkingElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlbase#XmlElement> .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-element-not-link> a cq:Question ;
+    cq:id "element-disjoint-link" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xlink:LinkingElement ;
+    cq:right xlink:Link .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-not-both> a cq:Question ;
+    cq:id "not-both-element-and-link" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+        xlink:both a xlink:Link , xlink:LinkingElement .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#cq-href-not-quality> a cq:Question ;
+    cq:id "href-not-quality" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        xlink:hrefAsQuality a xlink:HrefAttribute , gufo:Quality .
+        """ .

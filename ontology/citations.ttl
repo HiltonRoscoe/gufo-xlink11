@@ -1,0 +1,110 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module does not import XML, Namespaces, XML Base, the URI ontology,
+# the IRI ontology, the infoset, HyTime, or Charmod.
+# It declares no domain class, no URI class, and no base-URI quality.
+# modeledBy is not an import.
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XLink 1.1 citation record"@en ;
+    rdfs:comment """
+        Edition strings for the references of XLink 1.1, 6 May 2010.
+        citedEdition and modeledEdition differ wherever an ontology exists
+        for another edition, so those ontologies are not imported.
+        The XML Base bibliographic entry uses the undated latest-version IRI
+        and the year 2009. It is not the modeled date 28 January 2009.
+    """@en .
+
+xlink:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by XLink 1.1"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition). World Wide Web Consortium, 2008. See http://www.w3.org/TR/REC-xml/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xlink:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 as cited by XLink 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition). World Wide Web Consortium, 2009. See http://www.w3.org/TR/REC-xml-names/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xlink:citedXmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base as cited by XLink 1.1"@en ;
+    cit:citedEdition "XML Base (Second Edition). Jonathan Marsh and Richard Tobin, editors. World Wide Web Consortium, 2009. See http://www.w3.org/TR/xmlbase/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "Appendix A.1 links the title and the See note at the undated latest-version IRI. The entry does not name 28 January 2009. Latest version is not a match, so the XML Base ontology is not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+xlink:citedRfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax. Internet Engineering Task Force, 2005. See http://www.ietf.org/rfc/rfc3986.txt." ;
+    rdfs:comment "The bibliographic entry names RFC 3986, 2005, the same document as https://hiltonroscoe.com/ns/gufo/uri#. The locator value is a legacy extended IRI, so this record does not import that ontology and does not declare a URI class."@en .
+
+xlink:citedRfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987: Internationalized Resource Identifiers (IRIs). Internet Engineering Task Force, 2005. See http://www.ietf.org/rfc/rfc3987.txt." ;
+    rdfs:comment "The locator value is a legacy extended IRI, not an IRI. https://hiltonroscoe.com/ns/gufo/iri# is not imported. No IRI class is declared here."@en .
+
+xlink:citedLeiri a markup:ReferencedPublication ;
+    rdfs:label "Legacy extended IRIs"@en ;
+    cit:citedEdition "Legacy extended IRIs for XML resource identification. World Wide Web Consortium, 2008. See http://www.w3.org/TR/leiri/." ;
+    rdfs:comment "A W3C Note. Citation only. No LEIRI class is declared in this ontology."@en .
+
+xlink:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "Key words for use in RFCs to Indicate Requirement Levels. Internet Engineering Task Force, 1997. See http://www.ietf.org/rfc/rfc2119.txt." .
+
+xlink:citedRfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023: XML Media Types. Internet Engineering Task Force, 2001. See http://www.ietf.org/rfc/rfc3023.txt." ;
+    rdfs:comment "The cited media-type specification is RFC 3023, not RFC 7303. No media-type class is declared here."@en .
+
+xlink:citedCharmod a markup:ReferencedPublication ;
+    rdfs:label "Charmod Fundamentals as cited by XLink 1.1"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals. World Wide Web Consortium, 2005. See http://www.w3.org/TR/charmod/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, 15 February 2005" .
+
+xlink:citedInfoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set as cited by XLink 1.1"@en ;
+    cit:citedEdition "XML Information Set. John Cowan and Richard Tobin, editors. World Wide Web Consortium, 2004. See http://www.w3.org/TR/xml-infoset/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "Non-normative. The See IRI is the undated latest version. The modeled edition is the Second Edition of 4 February 2004. No information item is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xlink:citedXPointerFramework a markup:ReferencedPublication ;
+    rdfs:label "XPointer Framework"@en ;
+    cit:citedEdition "XPointer Framework. World Wide Web Consortium, 2003. See http://www.w3.org/TR/xptr-framework/." ;
+    rdfs:comment "Citation only. No pointer class is declared here."@en .
+
+xlink:citedXPointerElement a markup:ReferencedPublication ;
+    rdfs:label "XPointer element() Scheme"@en ;
+    cit:citedEdition "XPointer element() Scheme. World Wide Web Consortium, 2003. See http://www.w3.org/TR/xptr-element/." ;
+    rdfs:comment "Citation only. The xpointer() scheme is not a Recommendation and is not a class here."@en .
+
+xlink:citedHytime a markup:ReferencedPublication ;
+    rdfs:label "HyTime as cited by XLink 1.1"@en ;
+    cit:citedEdition "ISO/IEC 10744-1992 (E). Information technology — Hypermedia/Time-based Structuring Language (HyTime), 1992. Extended Facilities Annex, 1996." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/hytime#> ;
+    rdfs:comment "Non-normative. The cited edition is 1992. The modeled edition is 1997. The link relator aligns with the HyTime relator and is not a subclass. The HyTime ontology is not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/hytime#> cit:modeledEdition "ISO/IEC 10744:1997" .
+
+xlink:citedXLink10 a markup:ReferencedPublication ;
+    rdfs:label "XLink 1.0"@en ;
+    cit:citedEdition "XML Linking Language (XLink) Version 1.0. World Wide Web Consortium, 27 June 2001. See http://www.w3.org/TR/xlink/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xlink11#> ;
+    rdfs:comment "An earlier edition. This ontology models XLink 1.1. The 1.0 text is not imported as if it were the pin."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#> cit:modeledEdition "XML Linking Language (XLink) Version 1.1, 6 May 2010" .

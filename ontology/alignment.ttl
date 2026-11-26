@@ -1,0 +1,31 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module does not import XML, Namespaces, XML Base, HyTime,
+# the URI ontology, or the IRI ontology.
+# markup:alignsWith is the markup property. It is not redeclared here.
+# A triple here is not rdfs:subClassOf.
+# The base-URI quality stays https://hiltonroscoe.com/ns/gufo/xmlbase#BaseUri.
+# This module does not declare that class and does not subclass it.
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink11#> ;
+    dc:title "XLink 1.1 alignment"@en ;
+    rdfs:comment """
+        Same idea, cited edition is not the modeled edition.
+        The linking element aligns with the XML element and with the XML Base element.
+        Href resolution aligns with the XML Base calculation. It does not align
+        by subclass, and the base-URI quality is not redeclared.
+        The link relator aligns with the HyTime anchor relator. Traversal aligns
+        with HyTime link traversal. XLink cites HyTime 1992. The modeled edition
+        is ISO/IEC 10744:1997. Neither triple is an import.
+    """@en .
+
+xlink:LinkingElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .
+xlink:LinkingElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlbase#XmlElement> .
+xlink:HrefResolution markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlbase#BaseUriCalculation> .
+xlink:Link markup:alignsWith <https://hiltonroscoe.com/ns/gufo/hytime#HyperlinkAnchorRelator> .
+xlink:Traversal markup:alignsWith <https://hiltonroscoe.com/ns/gufo/hytime#LinkTraversal> .

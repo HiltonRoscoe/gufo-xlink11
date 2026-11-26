@@ -1,0 +1,220 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#coverage> a owl:Ontology ;
+    dc:title "gUFO-XLink 1.1 clause coverage"@en ;
+    rdfs:comment "One recorded entry per manifest leaf. The classes named in a rationale live in ontology/link.ttl. The foundational gate loads only the spine, so these leaves are recorded rather than encoded. Parents are not entries. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xlink:Coverage-01-w3c-recommendation-06-may-2010 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-06-may-2010" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading states the Recommendation date 6 May 2010. The language is xlink:XLinkLanguage. This front matter states no further class." ;
+    rdfs:label "w3c-recommendation-06-may-2010 coverage" .
+
+xlink:Coverage-02-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The abstract names the linking language. xlink:XLinkLanguage is that rule-set. The abstract adds no link class." ;
+    rdfs:label "abstract coverage" .
+
+xlink:Coverage-03-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status section names the patent policy and the Recommendation status. It states no link class." ;
+    rdfs:label "status-of-this-document coverage" .
+
+xlink:Coverage-04-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendices heading is navigation. The language is xlink:XLinkLanguage. This heading states no further class." ;
+    rdfs:label "appendices coverage" .
+
+xlink:Coverage-05-1-1-origin-and-goals a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-origin-and-goals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The goals name the language. xlink:XLinkLanguage is that rule-set. The history states no further class." ;
+    rdfs:label "1-1-origin-and-goals coverage" .
+
+xlink:Coverage-06-2-1-links-and-resources a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-links-and-resources" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:Link is the relator and xlink:ParticipatingResource is the category of the endurants it connects. The linking element is not the relator." ;
+    rdfs:label "2-1-links-and-resources coverage" .
+
+xlink:Coverage-07-dt-hyperlink a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-hyperlink" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:Traversal is the event and xlink:TraversalRule is the arc rule. The arc element is xlink:ArcElement and is not the event." ;
+    rdfs:label "dt-hyperlink coverage" .
+
+xlink:Coverage-08-dt-arc a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-arc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:RemoteResource is the addressed resource and xlink:XLinkElement is the local participant. A remote resource is not a URI class." ;
+    rdfs:label "dt-arc coverage" .
+
+xlink:Coverage-09-dt-must a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-must" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The processing dependencies are the citation individuals in ontology/citations.ttl. The XML Base entry is the undated latest-version IRI http://www.w3.org/TR/xmlbase/, so this ontology does not import https://hiltonroscoe.com/ns/gufo/xmlbase#. OWL 2 DL does not state the processor pipeline." ;
+    rdfs:label "dt-must coverage" .
+
+xlink:Coverage-10-3-2-markup-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-markup-conformance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:MarkupConformance is the rule that each element carries one element type and only the attributes that type allows." ;
+    rdfs:label "3-2-markup-conformance coverage" .
+
+xlink:Coverage-11-3-3-1-full-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-1-full-conformance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:FullConformance is the rule that every mandatory condition is observed. Character-model constraints stay a citation. This ontology does not import Charmod." ;
+    rdfs:label "3-3-1-full-conformance coverage" .
+
+xlink:Coverage-12-3-3-2-simple-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-2-simple-conformance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:SimpleConformance is the rule that simple links are observed and other element types are left unprocessed. It is not a parent of xlink:FullConformance." ;
+    rdfs:label "3-3-2-simple-conformance coverage" .
+
+xlink:Coverage-13-4-1-xlink-attribute-usage-patterns a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-xlink-attribute-usage-patterns" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:XLinkAttribute is the intrinsic mode. It is not a quality and not a link." ;
+    rdfs:label "4-1-xlink-attribute-usage-patterns coverage" .
+
+xlink:Coverage-14-4-2-xlink-element-type-relationships a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:XLinkElement is the element kind and xlink:LinkingElement is the element that spells a link. xlink:NoneElement carries no link. The element is not the relator." ;
+    rdfs:label "4-2-xlink-element-type-relationships coverage" .
+
+xlink:Coverage-15-4-3-attribute-value-defaulting a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-attribute-value-defaulting" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "DTD and schema defaulting is a procedure OWL 2 DL does not state. The attribute classes are subclasses of xlink:XLinkAttribute. The implied simple type is the token xlink:typeSimple." ;
+    rdfs:label "4-3-attribute-value-defaulting coverage" .
+
+xlink:Coverage-16-4-4-integrating-xlink-usage-with-other-markup a cov:ClauseCoverage ;
+    cov:clauseNumber "4-4-integrating-xlink-usage-with-other-markup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XLink attributes sit on elements in other namespaces. Those elements stay in the host vocabulary. This ontology does not import Namespaces and does not declare a namespace class." ;
+    rdfs:label "4-4-integrating-xlink-usage-with-other-markup coverage" .
+
+xlink:Coverage-17-4-5-using-xlink-with-legacy-markup a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-using-xlink-with-legacy-markup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A legacy local href is not the global XLink attribute. xlink:HrefAttribute is that global attribute. No second locator class is declared." ;
+    rdfs:label "4-5-using-xlink-with-legacy-markup coverage" .
+
+xlink:Coverage-18-d0e1236 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1236" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:ResourceElement is the local participant of an extended link. It is not the link relator." ;
+    rdfs:label "d0e1236 coverage" .
+
+xlink:Coverage-19-d0e1325 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1325" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:LocatorElement addresses one remote resource through xlink:indicatesRemote. The locator value is not a URI class." ;
+    rdfs:label "d0e1325 coverage" .
+
+xlink:Coverage-20-d0e1447 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1447" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:ArcElement states one xlink:TraversalRule. The traversal itself is the event xlink:Traversal." ;
+    rdfs:label "d0e1447 coverage" .
+
+xlink:Coverage-21-d0e1688 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1688" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:TitleElement carries a human-readable title. It is not xlink:TitleAttribute and it does not spell a link." ;
+    rdfs:label "d0e1688 coverage" .
+
+xlink:Coverage-22-d0e1775 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1775" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:LinkbaseArc is the arc whose arc role is xlink:linkbaseArcrole. Suspending the load, ignoring show, and cutting a cyclic chain are application steps OWL 2 DL does not state. The #REQUIRED tokens in the sample declarations are DTD cardinality, not a requirement keyword that adds a second class." ;
+    rdfs:label "d0e1775 coverage" .
+
+xlink:Coverage-23-d0e1876 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e1876" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:SimpleLink mediates exactly two participating resources. xlink:SimpleLinkingElement spells that relator and is not a subclass of the locator, the arc, or the resource element." ;
+    rdfs:label "d0e1876 coverage" .
+
+xlink:Coverage-24-d0e2053 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e2053" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:TypeAttribute carries one xlink:ElementTypeKeyword. The seven tokens are the closed individuals of that class." ;
+    rdfs:label "d0e2053 coverage" .
+
+xlink:Coverage-25-d0e2139 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e2139" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:HrefAttribute is the locator attribute. xlink:HrefResolution is the rule that a relative value's absolute form is computed by the XML Base method. The cited XML Base edition is the latest version at http://www.w3.org/TR/xmlbase/, not 28 January 2009, so this ontology does not import https://hiltonroscoe.com/ns/gufo/xmlbase#. The base-URI quality stays in that ontology. This ontology does not declare a URI class. The #REQUIRED token in the sample attribute list is DTD cardinality." ;
+    rdfs:label "d0e2139 coverage" .
+
+xlink:Coverage-26-d0e2255 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e2255" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:RoleAttribute, xlink:ArcroleAttribute, and xlink:TitleAttribute are the semantic attributes. xlink:ArcroleKeyword is the arc-role identifier and is not a URI class." ;
+    rdfs:label "d0e2255 coverage" .
+
+xlink:Coverage-27-d0e2437 a cov:ClauseCoverage ;
+    cov:clauseNumber "d0e2437" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:ShowAttribute carries one xlink:ShowKeyword. What an application does for each token is not a cardinality." ;
+    rdfs:label "d0e2437 coverage" .
+
+xlink:Coverage-28-cn-show-value a cov:ClauseCoverage ;
+    cov:clauseNumber "cn-show-value" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:ActuateAttribute carries one xlink:ActuateKeyword. The traversal remains xlink:Traversal." ;
+    rdfs:label "cn-show-value coverage" .
+
+xlink:Coverage-29-cn-actuate-value a cov:ClauseCoverage ;
+    cov:clauseNumber "cn-actuate-value" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xlink:LabelAttribute, xlink:FromAttribute, and xlink:ToAttribute select traversal labels. Matching a label to a participant is a lookup OWL 2 DL does not state." ;
+    rdfs:label "cn-actuate-value coverage" .
+
+xlink:Coverage-30-a-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "a-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A.1 names the citation individuals. The XML Base bibliographic entry is the latest version at http://www.w3.org/TR/xmlbase/, not 28 January 2009. No link class is added here." ;
+    rdfs:label "a-1-normative-references coverage" .
+
+xlink:Coverage-31-CharMod a cov:ClauseCoverage ;
+    cov:clauseNumber "CharMod" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The non-normative references stay citation individuals. HyTime 1992 is a citation, and this ontology does not import the 1997 HyTime ontology." ;
+    rdfs:label "CharMod coverage" .
+
+xlink:Coverage-32-ruby a cov:ClauseCoverage ;
+    cov:clauseNumber "ruby" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The sample DTD is non-normative. The #REQUIRED tokens are DTD cardinality, not a requirement keyword of this recommendation. No class is copied from the sample." ;
+    rdfs:label "ruby coverage" .
+
+xlink:Coverage-33-c-sample-xml-schema-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "c-sample-xml-schema-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The sample schema is non-normative. No class is copied from the sample." ;
+    rdfs:label "c-sample-xml-schema-non-normative coverage" .
+
+xlink:Coverage-34-d-sample-relax-ng-grammar-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "d-sample-relax-ng-grammar-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The sample grammar is non-normative. No class is copied from the sample." ;
+    rdfs:label "d-sample-relax-ng-grammar-non-normative coverage" .
+
+xlink:Coverage-35-e-changes-from-xlink-1-0-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "e-changes-from-xlink-1-0-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The comparison with XLink 1.0 is non-normative. XLink 1.0 is a citation individual, not a second language." ;
+    rdfs:label "e-changes-from-xlink-1-0-non-normative coverage" .
+

@@ -1,0 +1,286 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#clauses> a owl:Ontology ;
+    dc:title "gUFO-XLink 1.1 clause manifest"@en ;
+    rdfs:comment "Every section of the pinned 6 May 2010 HTML. isLeaf is true only when the section id is not a parent. Section ids are the extractor ids. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xlink:Clause-01-xml-linking-language-xlink-version-1-1 a cov:Clause ;
+    cov:clauseNumber "xml-linking-language-xlink-version-1-1" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "xml-linking-language-xlink-version-1-1" .
+
+xlink:Clause-02-w3c-recommendation-06-may-2010 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-06-may-2010" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "w3c-recommendation-06-may-2010" .
+
+xlink:Clause-03-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "abstract" .
+
+xlink:Clause-04-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "status-of-this-document" .
+
+xlink:Clause-05-table-of-contents a cov:Clause ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "table-of-contents" .
+
+xlink:Clause-06-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "appendices" .
+
+xlink:Clause-07-1-introduction a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "1-introduction" .
+
+xlink:Clause-08-1-1-origin-and-goals a cov:Clause ;
+    cov:clauseNumber "1-1-origin-and-goals" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "1-1-origin-and-goals" .
+
+xlink:Clause-09-2-xlink-concepts a cov:Clause ;
+    cov:clauseNumber "2-xlink-concepts" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-xlink-concepts" .
+
+xlink:Clause-10-2-1-links-and-resources a cov:Clause ;
+    cov:clauseNumber "2-1-links-and-resources" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-1-links-and-resources" .
+
+xlink:Clause-11-dt-hyperlink a cov:Clause ;
+    cov:clauseNumber "dt-hyperlink" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "dt-hyperlink" .
+
+xlink:Clause-12-dt-arc a cov:Clause ;
+    cov:clauseNumber "dt-arc" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "dt-arc" .
+
+xlink:Clause-13-dt-linkbase a cov:Clause ;
+    cov:clauseNumber "dt-linkbase" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "dt-linkbase" .
+
+xlink:Clause-14-dt-must a cov:Clause ;
+    cov:clauseNumber "dt-must" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "dt-must" .
+
+xlink:Clause-15-3-2-markup-conformance a cov:Clause ;
+    cov:clauseNumber "3-2-markup-conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-2-markup-conformance" .
+
+xlink:Clause-16-3-3-application-conformance a cov:Clause ;
+    cov:clauseNumber "3-3-application-conformance" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-3-application-conformance" .
+
+xlink:Clause-17-3-3-1-full-conformance a cov:Clause ;
+    cov:clauseNumber "3-3-1-full-conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-3-1-full-conformance" .
+
+xlink:Clause-18-3-3-2-simple-conformance a cov:Clause ;
+    cov:clauseNumber "3-3-2-simple-conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-3-2-simple-conformance" .
+
+xlink:Clause-19-4-xlink-markup-design a cov:Clause ;
+    cov:clauseNumber "4-xlink-markup-design" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-xlink-markup-design" .
+
+xlink:Clause-20-4-1-xlink-attribute-usage-patterns a cov:Clause ;
+    cov:clauseNumber "4-1-xlink-attribute-usage-patterns" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-1-xlink-attribute-usage-patterns" .
+
+xlink:Clause-21-4-2-xlink-element-type-relationships a cov:Clause ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-2-xlink-element-type-relationships" .
+
+xlink:Clause-22-4-3-attribute-value-defaulting a cov:Clause ;
+    cov:clauseNumber "4-3-attribute-value-defaulting" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-3-attribute-value-defaulting" .
+
+xlink:Clause-23-4-4-integrating-xlink-usage-with-other-markup a cov:Clause ;
+    cov:clauseNumber "4-4-integrating-xlink-usage-with-other-markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-4-integrating-xlink-usage-with-other-markup" .
+
+xlink:Clause-24-4-5-using-xlink-with-legacy-markup a cov:Clause ;
+    cov:clauseNumber "4-5-using-xlink-with-legacy-markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-5-using-xlink-with-legacy-markup" .
+
+xlink:Clause-25-5-xlink-elements-and-attributes a cov:Clause ;
+    cov:clauseNumber "5-xlink-elements-and-attributes" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "5-xlink-elements-and-attributes" .
+
+xlink:Clause-26-5-1-extended-links-extended-type-element a cov:Clause ;
+    cov:clauseNumber "5-1-extended-links-extended-type-element" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "5-1-extended-links-extended-type-element" .
+
+xlink:Clause-27-d0e1236 a cov:Clause ;
+    cov:clauseNumber "d0e1236" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1236" .
+
+xlink:Clause-28-d0e1325 a cov:Clause ;
+    cov:clauseNumber "d0e1325" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1325" .
+
+xlink:Clause-29-d0e1447 a cov:Clause ;
+    cov:clauseNumber "d0e1447" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1447" .
+
+xlink:Clause-30-d0e1688 a cov:Clause ;
+    cov:clauseNumber "d0e1688" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1688" .
+
+xlink:Clause-31-d0e1775 a cov:Clause ;
+    cov:clauseNumber "d0e1775" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1775" .
+
+xlink:Clause-32-d0e1876 a cov:Clause ;
+    cov:clauseNumber "d0e1876" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e1876" .
+
+xlink:Clause-33-d0e2053 a cov:Clause ;
+    cov:clauseNumber "d0e2053" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e2053" .
+
+xlink:Clause-34-d0e2139 a cov:Clause ;
+    cov:clauseNumber "d0e2139" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e2139" .
+
+xlink:Clause-35-d0e2255 a cov:Clause ;
+    cov:clauseNumber "d0e2255" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e2255" .
+
+xlink:Clause-36-d0e2362 a cov:Clause ;
+    cov:clauseNumber "d0e2362" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e2362" .
+
+xlink:Clause-37-d0e2437 a cov:Clause ;
+    cov:clauseNumber "d0e2437" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d0e2437" .
+
+xlink:Clause-38-cn-show-value a cov:Clause ;
+    cov:clauseNumber "cn-show-value" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "cn-show-value" .
+
+xlink:Clause-39-cn-actuate-value a cov:Clause ;
+    cov:clauseNumber "cn-actuate-value" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "cn-actuate-value" .
+
+xlink:Clause-40-cn-fromto-values a cov:Clause ;
+    cov:clauseNumber "cn-fromto-values" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    rdfs:label "cn-fromto-values" .
+
+xlink:Clause-41-a-1-normative-references a cov:Clause ;
+    cov:clauseNumber "a-1-normative-references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "a-1-normative-references" .
+
+xlink:Clause-42-CharMod a cov:Clause ;
+    cov:clauseNumber "CharMod" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "CharMod" .
+
+xlink:Clause-43-ruby a cov:Clause ;
+    cov:clauseNumber "ruby" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "ruby" .
+
+xlink:Clause-44-c-sample-xml-schema-non-normative a cov:Clause ;
+    cov:clauseNumber "c-sample-xml-schema-non-normative" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "c-sample-xml-schema-non-normative" .
+
+xlink:Clause-45-d-sample-relax-ng-grammar-non-normative a cov:Clause ;
+    cov:clauseNumber "d-sample-relax-ng-grammar-non-normative" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "d-sample-relax-ng-grammar-non-normative" .
+
+xlink:Clause-46-e-changes-from-xlink-1-0-non-normative a cov:Clause ;
+    cov:clauseNumber "e-changes-from-xlink-1-0-non-normative" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "e-changes-from-xlink-1-0-non-normative" .
+

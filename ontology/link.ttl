@@ -1,0 +1,461 @@
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md.
+# This module does not import XML, Namespaces, XML Base, the URI ontology,
+# the IRI ontology, the infoset, HyTime, or the citation vocabulary.
+# It does not declare a URI class, an IRI class, a LEIRI class, or a base-URI quality.
+# xmlbase:BaseUri stays in https://hiltonroscoe.com/ns/gufo/xmlbase#.
+# No class here is a subclass of https://hiltonroscoe.com/ns/gufo/uri#URI.
+
+<https://hiltonroscoe.com/ns/gufo/xlink11#link> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xlink11#> ;
+    rdfs:label "XLink 1.1 constructs"@en ;
+    rdfs:comment """
+        Phase 2. Particular, then stereotype, for every class in this module.
+        A link is a relator. The element that spells it is not the relator.
+        Traversal is an event. The arc element is not that event.
+        The absolute form of a relative locator is a rule aligned with the
+        XML Base calculation. It is not a base-URI quality and not a URI.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language and conformance rules
+# ---------------------------------------------------------------------------
+
+xlink:XLinkLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XLink language"@en ;
+    skos:definition "The rule-set for links, participating resources, traversal, and the global attributes that spell those constructs."@en ;
+    cov:clauseNumber "1-1-origin-and-goals" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation that states the rules is an object. This class is the rule-set. The namespace name of the global attributes is not a class."@en .
+
+xlink:MarkupConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "markup conformance"@en ;
+    skos:definition "The rule a set of elements meets when each element carries an XLink element type and only the attributes that type allows."@en ;
+    cov:clauseNumber "3-2-markup-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is not an element and not a link."@en .
+
+xlink:FullConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "full conformance"@en ;
+    skos:definition "The rule an application meets when it observes every mandatory condition of this recommendation, for simple links and for extended links."@en ;
+    cov:clauseNumber "3-3-1-full-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Character-model constraints stay with the Charmod citation. This class does not import that ontology. The application program is not this rule, and a run of the application is not this rule."@en .
+
+xlink:SimpleConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "simple conformance"@en ;
+    skos:definition "The rule an application meets when it observes the mandatory conditions for simple links and leaves every other element type unprocessed."@en ;
+    cov:clauseNumber "3-3-2-simple-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Full conformance also observes simple links, so this rule is not a parent of that one and the two rules are not declared disjoint. Leaving other element types unprocessed is a permission of this rule."@en .
+
+# ---------------------------------------------------------------------------
+# The link is a relator. The element is not the relator.
+# ---------------------------------------------------------------------------
+
+xlink:ParticipatingResource a owl:Class , gufo:Category ;
+    rdfs:label "participating resource"@en ;
+    skos:definition "An endurant that a link connects. One kind is the XLink element that participates locally. Another kind is the remote resource the locator addresses."@en ;
+    cov:clauseNumber "2-1-links-and-resources" ;
+    rdfs:comment "Particulars: object, named by xlink:XLinkElement and by xlink:RemoteResource. Stereotype: gufo:Category. The category is not itself a kind. A URI is not a participating resource, and this class is not a URI class."@en .
+
+xlink:Link a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "link"@en ;
+    skos:definition "An explicit association between participating resources. The association is not the element that spells it."@en ;
+    cov:clauseNumber "2-1-links-and-resources" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. No owner axiom of gufo:Relator is false of this class: a link mediates two or more endurants. The element is a different individual. ontology/alignment.ttl aligns this class with the HyTime anchor relator and does not import that ontology."@en .
+
+xlink:ExtendedLink a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:Link ;
+    rdfs:label "extended link"@en ;
+    skos:definition "A link that can associate any number of participating resources, including more than two, through locator and resource elements and explicit arcs."@en ;
+    cov:clauseNumber "5-1-extended-links-extended-type-element" ;
+    rdfs:comment "Particular: relator, via xlink:Link. Stereotype: gufo:SubKind. The extended linking element spells this relator and is not an instance of it."@en .
+
+xlink:SimpleLink a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:Link ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:mediates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass xlink:ParticipatingResource
+    ] ;
+    owl:disjointWith xlink:ExtendedLink ;
+    rdfs:label "simple link"@en ;
+    skos:definition "A link that associates exactly two participating resources, the simple linking element and one remote resource, with one arc from the former to the latter."@en ;
+    cov:clauseNumber "d0e1876" ;
+    rdfs:comment "Particular: relator, via xlink:Link. Stereotype: gufo:SubKind. Exactly two participants. An extended link is not this subkind even when it happens to mediate two resources, because its arcs are separate elements."@en .
+
+xlink:spells a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:LinkingElement ;
+    rdfs:range xlink:Link ;
+    rdfs:label "spells"@en ;
+    skos:definition "Relates a linking element to the link relator that element spells. The element is not the relator."@en ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    rdfs:comment "Not a subproperty of inherence and not a subproperty of mediation. The element and the link are different individuals."@en .
+
+# ---------------------------------------------------------------------------
+# Elements. One kind. The type-specific classes are subkinds.
+# ---------------------------------------------------------------------------
+
+xlink:XLinkElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , xlink:ParticipatingResource ;
+    rdfs:label "XLink element"@en ;
+    skos:definition "An element that carries an XLink element type. The element is a functional complex. It is not the link relator."@en ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The cited XML edition is the undated latest Fifth Edition, not 26 November 2008, so this class is not a subclass of the XML element class. ontology/alignment.ttl states markup:alignsWith. An information item is not declared here."@en .
+
+xlink:LinkingElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:Link ;
+    rdfs:label "linking element"@en ;
+    skos:definition "An element that spells a link. Simple and extended elements are this subkind. A locator, an arc, a resource element, a title element, and a none element do not spell a link by themselves."@en ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. The element is disjoint with the relator. It aligns with the XML element and with the XML Base element. It is not a subclass of either, and it is not a base-URI quality."@en .
+
+xlink:SimpleLinkingElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:LinkingElement ;
+    rdfs:label "simple linking element"@en ;
+    skos:definition "A linking element that spells a simple link. It participates as the local resource and carries the locator of the one remote resource."@en ;
+    cov:clauseNumber "d0e1876" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. It combines the jobs of several element types and is not a subclass of the locator, arc, or resource element."@en .
+
+xlink:ExtendedLinkingElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:LinkingElement ;
+    owl:disjointWith xlink:SimpleLinkingElement ;
+    rdfs:label "extended linking element"@en ;
+    skos:definition "A linking element that spells an extended link. Local and remote participants are child elements, not this element."@en ;
+    cov:clauseNumber "5-1-extended-links-extended-type-element" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. The element spells the relator and is not the relator."@en .
+
+xlink:LocatorElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:LinkingElement ;
+    rdfs:label "locator element"@en ;
+    skos:definition "An element that addresses one remote resource. By itself it does not spell a link."@en ;
+    cov:clauseNumber "d0e1325" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. The remote resource is a different individual. The locator value is not a URI class."@en .
+
+xlink:ArcElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:LinkingElement ;
+    rdfs:label "arc element"@en ;
+    skos:definition "An element that states one traversal rule between labeled participants. The element is not the traversal."@en ;
+    cov:clauseNumber "d0e1447" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. Traversal is xlink:Traversal, an event. This element is not that event."@en .
+
+xlink:ResourceElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:LinkingElement ;
+    rdfs:label "resource element"@en ;
+    skos:definition "An element that participates locally in an extended link. The element is the local participant. It is not the link."@en ;
+    cov:clauseNumber "d0e1236" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. Local participation is this element, not a second kind."@en .
+
+xlink:TitleElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:LinkingElement ;
+    rdfs:label "title element"@en ;
+    skos:definition "An element that carries a human-readable title for a link, a locator, or an arc. It does not spell a link."@en ;
+    cov:clauseNumber "d0e1688" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. The title attribute is a different individual from this element."@en .
+
+xlink:NoneElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkElement ;
+    owl:disjointWith xlink:LinkingElement ;
+    rdfs:label "none element"@en ;
+    skos:definition "An element whose XLink element type is none. It carries no link, no locator, and no arc."@en ;
+    cov:clauseNumber "4-2-xlink-element-type-relationships" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. The type value none is xlink:typeNone. This element is not a linking element."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xlink:SimpleLinkingElement
+        xlink:ExtendedLinkingElement
+        xlink:LocatorElement
+        xlink:ArcElement
+        xlink:ResourceElement
+        xlink:TitleElement
+        xlink:NoneElement
+    ) .
+
+xlink:RemoteResource a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object , xlink:ParticipatingResource ;
+    owl:disjointWith xlink:XLinkElement ;
+    rdfs:label "remote resource"@en ;
+    skos:definition "A resource addressed by a locator. It may be a document, a service, or a query result, and it need not be an XML element."@en ;
+    cov:clauseNumber "dt-arc" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:Object, because no finer gUFO class applies: a remote resource is not always a functional complex, a collection, or a quantity. It is not a URI and not a base-URI quality. The locator element indicates it and is not it."@en .
+
+xlink:indicatesRemote a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( xlink:SimpleLinkingElement xlink:LocatorElement )
+    ] ;
+    rdfs:range xlink:RemoteResource ;
+    rdfs:label "indicates remote resource"@en ;
+    skos:definition "Relates a simple linking element or a locator element to the one remote resource it addresses."@en ;
+    cov:clauseNumber "d0e1325" ;
+    rdfs:comment "The addressed resource is an endurant. The locator value is not reified as a URI individual in this ontology."@en .
+
+# ---------------------------------------------------------------------------
+# Traversal is an event. The rule is not the event.
+# ---------------------------------------------------------------------------
+
+xlink:TraversalRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "traversal rule"@en ;
+    skos:definition "A rule that names the starting participant and the ending participant of one arc."@en ;
+    cov:clauseNumber "dt-hyperlink" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The arc element states the rule. The traversal is a separate event."@en .
+
+xlink:statesRule a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:ArcElement ;
+    rdfs:range xlink:TraversalRule ;
+    rdfs:label "states traversal rule"@en ;
+    skos:definition "Relates an arc element to the traversal rule it states."@en ;
+    cov:clauseNumber "d0e1447" .
+
+xlink:Traversal a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xlink:Link , xlink:ArcElement ;
+    rdfs:label "traversal"@en ;
+    skos:definition "An event in which an application follows one arc from a starting resource to an ending resource."@en ;
+    cov:clauseNumber "dt-hyperlink" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. An event in which the arc is followed. The arc element is not this event, and the link relator is not this event. ontology/alignment.ttl aligns this class with HyTime link traversal and does not import that ontology."@en .
+
+xlink:ArcroleKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xlink:ElementTypeKeyword , xlink:ShowKeyword , xlink:ActuateKeyword ;
+    rdfs:label "arc role"@en ;
+    skos:definition "An absolute identifier that names the relation an arc asserts. The identifier is not a URI class of this ontology."@en ;
+    cov:clauseNumber "d0e2255" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This is not a subclass of https://hiltonroscoe.com/ns/gufo/uri#URI and not a second URI class. The character grammar of the identifier is a legacy extended IRI and is not axiomatized."@en .
+
+xlink:linkbaseArcrole a xlink:ArcroleKeyword ;
+    rdfs:label "linkbase arc role"@en ;
+    rdfs:comment "The arc role that marks an arc as loading a linkbase. The comparison of identifier characters is not an OWL axiom."@en .
+
+xlink:hasArcrole a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:ArcElement ;
+    rdfs:range xlink:ArcroleKeyword ;
+    rdfs:label "has arc role"@en ;
+    skos:definition "Relates an arc element to the arc role it carries."@en ;
+    cov:clauseNumber "d0e2255" .
+
+xlink:LinkbaseArc a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:ArcElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xlink:hasArcrole ;
+        owl:hasValue xlink:linkbaseArcrole
+    ] ;
+    rdfs:label "linkbase arc"@en ;
+    skos:definition "An arc element whose arc role is the linkbase role. Following it loads the ending resource as a source of further links rather than presenting that resource."@en ;
+    cov:clauseNumber "d0e1775" ;
+    rdfs:comment "Particular: object, via xlink:XLinkElement. Stereotype: gufo:SubKind. Suspending the load at the user's option, ignoring show, and cutting a cyclic chain are application steps. OWL 2 DL does not state that control flow. The arcrole value is the axiom this class adds."@en .
+
+# ---------------------------------------------------------------------------
+# Attributes. One kind of intrinsic mode. Not qualities and not URIs.
+# ---------------------------------------------------------------------------
+
+xlink:XLinkAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xlink:XLinkElement
+    ] ;
+    owl:disjointWith gufo:Quality , xlink:Link , xlink:XLinkElement , xlink:RemoteResource ;
+    rdfs:label "XLink attribute"@en ;
+    skos:definition "A global attribute in the XLink namespace. It is an intrinsic mode of one XLink element. It is not a quality and not a link."@en ;
+    cov:clauseNumber "4-1-xlink-attribute-usage-patterns" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The attribute is disjoint with gufo:Quality because every intrinsic mode is. It is not a base-URI quality and not a URI."@en .
+
+xlink:ElementTypeKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xlink:typeSimple xlink:typeExtended xlink:typeLocator
+            xlink:typeArc xlink:typeResource xlink:typeTitle xlink:typeNone
+        )
+    ] ;
+    rdfs:label "element type keyword"@en ;
+    skos:definition "One of the seven closed element-type tokens: simple, extended, locator, arc, resource, title, and none."@en ;
+    cov:clauseNumber "d0e2053" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The type attribute carries one of these tokens. The token is not the element."@en .
+
+xlink:typeSimple a xlink:ElementTypeKeyword ; rdfs:label "simple"@en .
+xlink:typeExtended a xlink:ElementTypeKeyword ; rdfs:label "extended"@en .
+xlink:typeLocator a xlink:ElementTypeKeyword ; rdfs:label "locator"@en .
+xlink:typeArc a xlink:ElementTypeKeyword ; rdfs:label "arc"@en .
+xlink:typeResource a xlink:ElementTypeKeyword ; rdfs:label "resource"@en .
+xlink:typeTitle a xlink:ElementTypeKeyword ; rdfs:label "title"@en .
+xlink:typeNone a xlink:ElementTypeKeyword ; rdfs:label "none"@en .
+
+xlink:TypeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xlink:hasElementType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xlink:ElementTypeKeyword
+    ] ;
+    rdfs:label "type attribute"@en ;
+    skos:definition "The attribute that selects the element type. When it is absent and a locator attribute is present, the element type is simple."@en ;
+    cov:clauseNumber "d0e2053" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. The implied simple type is the token xlink:typeSimple. Defaulting from a DTD is a separate procedure and is recorded on clause 4.3."@en .
+
+xlink:hasElementType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:TypeAttribute ;
+    rdfs:range xlink:ElementTypeKeyword ;
+    rdfs:label "has element type"@en ;
+    skos:definition "Relates a type attribute to the one element-type token it carries."@en ;
+    cov:clauseNumber "d0e2053" .
+
+xlink:HrefAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "href attribute"@en ;
+    skos:definition "The locator attribute. Its value addresses a remote resource. The value is a legacy extended IRI, not a class of this ontology."@en ;
+    cov:clauseNumber "d0e2139" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. This class is not a URI class, not an IRI class, and not a subclass of https://hiltonroscoe.com/ns/gufo/uri#URI. It is not a base-URI quality. A relative value's absolute form is xlink:HrefResolution. The character grammar and the escape procedure are outside OWL 2 DL."@en .
+
+xlink:HrefResolution a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith xlink:HrefAttribute , xlink:Link ;
+    rdfs:label "href resolution"@en ;
+    skos:definition "The rule that the absolute form of a relative locator value is computed by the base-URI method before the locator is used."@en ;
+    cov:clauseNumber "d0e2139" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cited XML Base edition is the undated latest version at http://www.w3.org/TR/xmlbase/, not XML Base (Second Edition), 28 January 2009. ontology/alignment.ttl aligns this rule with the XML Base calculation and does not import that ontology. The base-URI quality stays owned by https://hiltonroscoe.com/ns/gufo/xmlbase#. This class is not that quality and is not a subclass of a URI class. The retrieval steps are outside OWL 2 DL."@en .
+
+xlink:RoleAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "role attribute"@en ;
+    skos:definition "The attribute that names a property of a resource, as an absolute identifier, outside any one arc."@en ;
+    cov:clauseNumber "d0e2255" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. The identifier is not redeclared as a URI class."@en .
+
+xlink:ArcroleAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "arcrole attribute"@en ;
+    skos:definition "The attribute that carries the arc role of an arc element or of a simple linking element."@en ;
+    cov:clauseNumber "d0e2255" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. The role value is an xlink:ArcroleKeyword, not a URI class."@en .
+
+xlink:TitleAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    owl:disjointWith xlink:TitleElement ;
+    rdfs:label "title attribute"@en ;
+    skos:definition "The attribute that carries a human-readable title. It is not a title element."@en ;
+    cov:clauseNumber "d0e2255" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind."@en .
+
+xlink:ShowKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xlink:showNew xlink:showReplace xlink:showEmbed xlink:showOther xlink:showNone )
+    ] ;
+    owl:disjointWith xlink:ElementTypeKeyword , xlink:ArcroleKeyword ;
+    rdfs:label "show keyword"@en ;
+    skos:definition "One of the closed show tokens: new, replace, embed, other, and none."@en ;
+    cov:clauseNumber "d0e2437" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. What an application does for each token, including the case where behavior is unconstrained, is not a cardinality."@en .
+
+xlink:showNew a xlink:ShowKeyword ; rdfs:label "new"@en .
+xlink:showReplace a xlink:ShowKeyword ; rdfs:label "replace"@en .
+xlink:showEmbed a xlink:ShowKeyword ; rdfs:label "embed"@en .
+xlink:showOther a xlink:ShowKeyword ; rdfs:label "other"@en .
+xlink:showNone a xlink:ShowKeyword ; rdfs:label "none"@en .
+
+xlink:ShowAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xlink:hasShow ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xlink:ShowKeyword
+    ] ;
+    rdfs:label "show attribute"@en ;
+    skos:definition "The attribute that selects one show token for an arc or a simple link."@en ;
+    cov:clauseNumber "d0e2437" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. On a linkbase arc the token is ignored. That exception is application behavior and is not a second attribute class."@en .
+
+xlink:hasShow a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:ShowAttribute ;
+    rdfs:range xlink:ShowKeyword ;
+    rdfs:label "has show"@en ;
+    skos:definition "Relates a show attribute to the one show token it carries."@en ;
+    cov:clauseNumber "d0e2437" .
+
+xlink:ActuateKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xlink:actuateOnLoad xlink:actuateOnRequest xlink:actuateOther xlink:actuateNone )
+    ] ;
+    owl:disjointWith xlink:ShowKeyword , xlink:ElementTypeKeyword ;
+    rdfs:label "actuate keyword"@en ;
+    skos:definition "One of the closed actuate tokens: onLoad, onRequest, other, and none."@en ;
+    cov:clauseNumber "cn-show-value" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The token chooses when traversal is attempted. The traversal remains xlink:Traversal."@en .
+
+xlink:actuateOnLoad a xlink:ActuateKeyword ; rdfs:label "onLoad"@en .
+xlink:actuateOnRequest a xlink:ActuateKeyword ; rdfs:label "onRequest"@en .
+xlink:actuateOther a xlink:ActuateKeyword ; rdfs:label "other"@en .
+xlink:actuateNone a xlink:ActuateKeyword ; rdfs:label "none"@en .
+
+xlink:ActuateAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xlink:hasActuate ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xlink:ActuateKeyword
+    ] ;
+    rdfs:label "actuate attribute"@en ;
+    skos:definition "The attribute that selects one actuate token for an arc or a simple link."@en ;
+    cov:clauseNumber "cn-show-value" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind."@en .
+
+xlink:hasActuate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xlink:ActuateAttribute ;
+    rdfs:range xlink:ActuateKeyword ;
+    rdfs:label "has actuate"@en ;
+    skos:definition "Relates an actuate attribute to the one actuate token it carries."@en ;
+    cov:clauseNumber "cn-show-value" .
+
+xlink:LabelAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "label attribute"@en ;
+    skos:definition "The attribute that assigns a traversal label to a resource element or a locator element."@en ;
+    cov:clauseNumber "cn-actuate-value" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. The label is an NCName. OWL 2 DL does not state the NCName grammar."@en .
+
+xlink:FromAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "from attribute"@en ;
+    skos:definition "The attribute that selects the starting label of an arc."@en ;
+    cov:clauseNumber "cn-actuate-value" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. Matching the label to a participant is a lookup. OWL 2 DL does not state that lookup."@en .
+
+xlink:ToAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xlink:XLinkAttribute ;
+    rdfs:label "to attribute"@en ;
+    skos:definition "The attribute that selects the ending label of an arc."@en ;
+    cov:clauseNumber "cn-actuate-value" ;
+    rdfs:comment "Particular: intrinsic mode, via xlink:XLinkAttribute. Stereotype: gufo:SubKind. Matching the label to a participant is a lookup. OWL 2 DL does not state that lookup."@en .
