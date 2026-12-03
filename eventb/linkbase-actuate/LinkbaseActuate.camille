@@ -1,0 +1,29 @@
+machine LinkbaseActuate /* Abstract machine for an arc-type element found in a linkbase list. The effective actuate value is onLoad even when another value was specified. No event class types this occurrence. forcedNone is a different after-state. */
+
+sees XlinkLinkbaseActuate
+
+variables
+  phase /* Current actuate-treatment phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event force /* The arc is in the linkbase list, and the effective actuate individual is actuateOnLoad. */
+  any timing listed
+  where
+  @grd_phase phase=idle
+  @grd_timing timing∈ActuateKeyword
+  @grd_onLoad timing=actuateOnLoad
+  @grd_listed listed∈BOOL
+  @grd_inList listed=TRUE
+  then
+  @act_phase phase ≔ forcedOnLoad
+  end
+
+end

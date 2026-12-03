@@ -1,0 +1,31 @@
+machine TypeDefault /* Abstract machine for an element that has href and no type. The interpreted type becomes simple. No event class types this occurrence. */
+
+sees XlinkTypeDefault
+
+variables
+  phase /* Current interpretation phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event interpret /* href is present, type is absent, and the value supplied for type is simple. */
+  any href typed keyword
+  where
+  @grd_phase phase=idle
+  @grd_href href∈BOOL
+  @grd_hasHref href=TRUE
+  @grd_typed typed∈BOOL
+  @grd_absent typed=FALSE
+  @grd_keyword keyword∈TypeKeyword
+  @grd_simple keyword=typeSimple
+  then
+  @act_phase phase ≔ simple
+  end
+
+end

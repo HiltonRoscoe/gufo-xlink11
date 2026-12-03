@@ -1,0 +1,39 @@
+machine LinkbaseExtract_flag /* Superposition. phase is retained. extractedFlag is true exactly when the phase is extracted. The retrieved-link list is not this flag. */
+
+refines LinkbaseExtract
+
+sees XlinkLinkbaseExtract
+
+variables
+  phase /* Retained from LinkbaseExtract. */
+  extractedFlag /* The linkbase has been loaded and its extended links extracted. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag extractedFlag∈BOOL
+  @glue phase=extracted⇔extractedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag extractedFlag ≔ FALSE
+  end
+
+  event extract /* Same guards as the abstract event. Sets the flag as the links are extracted. */
+  refines extract
+  any linkbase suspended endingXml
+  where
+  @grd_phase phase=idle
+  @grd_linkbase linkbase∈BOOL
+  @grd_isLinkbase linkbase=TRUE
+  @grd_suspended suspended∈BOOL
+  @grd_open suspended=FALSE
+  @grd_xml endingXml∈BOOL
+  @grd_isXml endingXml=TRUE
+  then
+  @act_phase phase ≔ extracted
+  @act_flag extractedFlag ≔ TRUE
+  end
+
+end

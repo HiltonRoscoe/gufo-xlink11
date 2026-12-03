@@ -1,0 +1,77 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#linkbase-extract-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-extract-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkLinkbaseExtract.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: idle or extracted. extracted is the extended links taken from the ending resource. It is not a presentation phase."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-extract-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseExtract.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase moves from idle to extracted. The variable is the phase of one linkbase-arc traversal."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-extract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseExtract.bum" ;
+    ebcov:rodinElement "extract" ;
+    ebcov:subject xlink:ExtendedLink ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "linkbase∈BOOL" ;
+    ebcov:guard "linkbase=TRUE" ;
+    ebcov:guard "suspended∈BOOL" ;
+    ebcov:guard "suspended=FALSE" ;
+    ebcov:guard "endingXml∈BOOL" ;
+    ebcov:guard "endingXml=TRUE" ;
+    ebcov:action "phase ≔ extracted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Transition; claim: the arc role is the linkbase role, traversal is not suspended, and the ending resource is XML, then phase becomes extracted. On actuation the linkbase is accessed and its extended links are extracted for later use, not for presentation. Show on the linkbase arc itself is ignored. linkbaseArcRole stays one IRI individual, so the role is a boolean and not a one-member enumeration."@en ;
+    rdfs:label "extract"@en .
+
+xlink:EventB-extract-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseExtract_flag.bum" ;
+    ebcov:rodinElement "extractedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: extractedFlag is the machine view of one extraction. The flag is not the retrieved-link list and not a new OWL class."@en ;
+    rdfs:label "extractedFlag"@en .
+
+xlink:EventB-extract-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseExtract_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=extracted⇔extractedFlag=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-extract-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseExtract_flag.bum" ;
+    ebcov:rodinElement "extract" ;
+    ebcov:refines "extract" ;
+    ebcov:subject xlink:ExtendedLink ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "linkbase∈BOOL" ;
+    ebcov:guard "linkbase=TRUE" ;
+    ebcov:guard "suspended∈BOOL" ;
+    ebcov:guard "suspended=FALSE" ;
+    ebcov:guard "endingXml∈BOOL" ;
+    ebcov:guard "endingXml=TRUE" ;
+    ebcov:action "phase ≔ extracted" ;
+    ebcov:action "extractedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Transition; claim: the same three guards, then phase becomes extracted and extractedFlag becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "extract flag"@en .
