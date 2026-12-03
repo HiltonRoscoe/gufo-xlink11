@@ -1,0 +1,27 @@
+machine ShowNew /* Abstract machine for xlink:Traversal when show is new. The ending resource is loaded in a new presentation context. replace, embed, other, and none are not this after-state. */
+
+sees XlinkShowNew
+
+variables
+  phase /* Current presentation phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event present /* show new loads the ending resource in a context other than the starting resource's. */
+  any show
+  where
+  @grd_phase phase=idle
+  @grd_show show∈ShowKeyword
+  @grd_new show=showNew
+  then
+  @act_phase phase ≔ fresh
+  end
+
+end

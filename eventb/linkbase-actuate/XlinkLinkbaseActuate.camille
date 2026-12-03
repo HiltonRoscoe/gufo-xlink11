@@ -1,0 +1,19 @@
+context XlinkLinkbaseActuate /* ActuateKeyword is the four xlink:ActuateKeyword individuals and no other. Phase is machine state for the actuate value forced on an arc taken from a linkbase list. The linking module does not import this file. */
+
+sets
+  ActuateKeyword /* onLoad, onRequest, other, and none. */
+  Phase /* idle or forcedOnLoad. Not an OWL class. */
+
+constants
+  actuateOnLoad
+  actuateOnRequest
+  actuateOther
+  actuateNone
+  idle
+  forcedOnLoad
+
+axioms
+  @actuate partition(ActuateKeyword,{actuateOnLoad},{actuateOnRequest},{actuateOther},{actuateNone}) /* The four actuate individuals, and no other. */
+  @phases partition(Phase,{idle},{forcedOnLoad}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,26 @@
+machine ArcTraversal /* Abstract machine for xlink:Traversal. An arc that names a pair enables one traversal, and the phase becomes traversed. Presentation and linkbase extraction are other after-states. */
+
+sees XlinkArcTraversal
+
+variables
+  phase /* Current traversal phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event traverse /* Traversal is defined for a pair an arc specifies. Following that pair ends the occurrence. */
+  any arc
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  then
+  @act_phase phase ≔ traversed
+  end
+
+end

@@ -1,0 +1,22 @@
+context XlinkTypeDefault /* TypeKeyword is the seven xlink:TypeKeyword individuals and no other. Phase is machine state for the implied simple type. The linking module does not import this file. */
+
+sets
+  TypeKeyword /* simple, extended, locator, arc, resource, title, and none. */
+  Phase /* idle or simple. Not an OWL class. */
+
+constants
+  typeSimple
+  typeExtended
+  typeLocator
+  typeArc
+  typeResource
+  typeTitle
+  typeNone
+  idle
+  simple
+
+axioms
+  @types partition(TypeKeyword,{typeSimple},{typeExtended},{typeLocator},{typeArc},{typeResource},{typeTitle},{typeNone}) /* The seven type individuals, and no other. */
+  @phases partition(Phase,{idle},{simple}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,31 @@
+machine LinkbaseExtract /* Abstract machine for xlink:Traversal of a linkbase arc. The after-state is the extended links extracted from the ending resource, not a presentation. Show on that arc is ignored. */
+
+sees XlinkLinkbaseExtract
+
+variables
+  phase /* Current linkbase-traversal phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event extract /* Actuated, not suspended, and the ending resource is an XML document. */
+  any linkbase suspended endingXml
+  where
+  @grd_phase phase=idle
+  @grd_linkbase linkbase∈BOOL
+  @grd_isLinkbase linkbase=TRUE
+  @grd_suspended suspended∈BOOL
+  @grd_open suspended=FALSE
+  @grd_xml endingXml∈BOOL
+  @grd_isXml endingXml=TRUE
+  then
+  @act_phase phase ≔ extracted
+  end
+
+end

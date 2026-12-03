@@ -15,3 +15,12 @@ extracted/
 Thumbs.db
 .DS_Store
 references/*.pdf
+
+# Rodin saves are generated. Camille text is the source.
+*.buc
+*.bum
+*.bpr
+*.bps
+*.bpo
+*.bcm
+*.bcc

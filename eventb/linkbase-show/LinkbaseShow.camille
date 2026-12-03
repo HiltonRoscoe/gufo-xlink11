@@ -1,0 +1,29 @@
+machine LinkbaseShow /* Abstract machine for an arc-type element found in a linkbase list. The effective show value is none even when another value was specified. No event class types this occurrence. */
+
+sees XlinkLinkbaseShow
+
+variables
+  phase /* Current show-treatment phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event force /* The arc is in the linkbase list, and the effective show individual is showNone. */
+  any show listed
+  where
+  @grd_phase phase=idle
+  @grd_show show∈ShowKeyword
+  @grd_none show=showNone
+  @grd_listed listed∈BOOL
+  @grd_inList listed=TRUE
+  then
+  @act_phase phase ≔ forcedNone
+  end
+
+end

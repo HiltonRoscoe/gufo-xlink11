@@ -1,0 +1,39 @@
+machine TypeDefault_flag /* Superposition. phase is retained. interpreted is true exactly when the phase is simple. The type attribute stays distinct from the keyword. */
+
+refines TypeDefault
+
+sees XlinkTypeDefault
+
+variables
+  phase /* Retained from TypeDefault. */
+  interpreted /* The missing type has been read as simple. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag interpreted∈BOOL
+  @glue phase=simple⇔interpreted=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag interpreted ≔ FALSE
+  end
+
+  event interpret /* Same guards as the abstract event. Sets the flag as the type becomes simple. */
+  refines interpret
+  any href typed keyword
+  where
+  @grd_phase phase=idle
+  @grd_href href∈BOOL
+  @grd_hasHref href=TRUE
+  @grd_typed typed∈BOOL
+  @grd_absent typed=FALSE
+  @grd_keyword keyword∈TypeKeyword
+  @grd_simple keyword=typeSimple
+  then
+  @act_phase phase ≔ simple
+  @act_flag interpreted ≔ TRUE
+  end
+
+end

@@ -1,0 +1,78 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#show-replace-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-show-replace-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkShowReplace.buc" ;
+    ebcov:rodinElement "ShowKeyword" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show is one of the five individuals, and showReplace selects the starting presentation context. The set is copied because the guard needs showReplace. No member is added or dropped. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "ShowKeyword"@en .
+
+xlink:EventB-show-replace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkShowReplace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: idle or same. same is the starting resource's presentation context. It is not fresh and not a gUFO class."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-show-replace-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ShowReplace.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase moves from idle to same. The variable is the presentation phase of one show=replace traversal."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-show-replace-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ShowReplace.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showReplace" ;
+    ebcov:action "phase ≔ same" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show=showReplace, then phase becomes same. The ending resource is loaded in the same context the starting resource was loaded in."@en ;
+    rdfs:label "present replace"@en .
+
+xlink:EventB-show-replace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "sameContext" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: sameContext is the machine view of the starting presentation context. The flag is not a new OWL class."@en ;
+    rdfs:label "sameContext"@en .
+
+xlink:EventB-show-replace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=same⇔sameContext=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-show-replace-present-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:refines "present" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showReplace" ;
+    ebcov:action "phase ≔ same" ;
+    ebcov:action "sameContext ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show=showReplace, then phase becomes same and sameContext becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "present replace flag"@en .

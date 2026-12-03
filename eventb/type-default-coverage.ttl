@@ -1,0 +1,95 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#type-default-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-type-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkTypeDefault.buc" ;
+    ebcov:rodinElement "TypeKeyword" ;
+    ebcov:subject xlink:TypeKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TypeKeyword; class: Transition; claim: the interpreted type individual is typeSimple. The set is copied because the witness guard needs typeSimple. No member is added or dropped. idle is not a type keyword. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "TypeKeyword"@en .
+
+xlink:EventB-type-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkTypeDefault.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle or simple. simple is the interpreted type. It is machine state, not the individual typeSimple, and not an OWL class."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-type-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TypeDefault.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase moves from idle to simple. The variable is the interpretation of one element that has href and no type."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-type-interpret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TypeDefault.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:subject xlink:TypeKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "href∈BOOL" ;
+    ebcov:guard "href=TRUE" ;
+    ebcov:guard "typed∈BOOL" ;
+    ebcov:guard "typed=FALSE" ;
+    ebcov:guard "keyword∈TypeKeyword" ;
+    ebcov:guard "keyword=typeSimple" ;
+    ebcov:action "phase ≔ simple" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TypeKeyword; class: Transition; claim: href is present, type is absent, and the supplied type individual is typeSimple, then phase becomes simple. The keyword parameter witnesses the interpreted value. It is not a precondition that the attribute was already simple. typed=FALSE is the absence, not a second type class. No event class types this occurrence."@en ;
+    rdfs:label "interpret"@en .
+
+xlink:EventB-type-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TypeDefault_flag.bum" ;
+    ebcov:rodinElement "interpreted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: interpreted is the machine view of the implied simple type. The flag is not a new OWL class."@en ;
+    rdfs:label "interpreted"@en .
+
+xlink:EventB-type-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TypeDefault_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=simple⇔interpreted=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-type-interpret-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TypeDefault_flag.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:refines "interpret" ;
+    ebcov:subject xlink:TypeKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "href∈BOOL" ;
+    ebcov:guard "href=TRUE" ;
+    ebcov:guard "typed∈BOOL" ;
+    ebcov:guard "typed=FALSE" ;
+    ebcov:guard "keyword∈TypeKeyword" ;
+    ebcov:guard "keyword=typeSimple" ;
+    ebcov:action "phase ≔ simple" ;
+    ebcov:action "interpreted ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TypeKeyword; class: Transition; claim: the same guards, then phase becomes simple and interpreted becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "interpret flag"@en .

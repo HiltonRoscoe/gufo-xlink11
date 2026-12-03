@@ -1,0 +1,82 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#linkbase-actuate-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-lbact-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkLinkbaseActuate.buc" ;
+    ebcov:rodinElement "ActuateKeyword" ;
+    ebcov:subject xlink:ActuateKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Transition; claim: the effective actuate individual is actuateOnLoad. The set is copied because the witness guard needs that individual. No member is added or dropped. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "ActuateKeyword"@en .
+
+xlink:EventB-lbact-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkLinkbaseActuate.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle or forcedOnLoad. forcedOnLoad is the effective actuate value. It is not the individual actuateOnLoad, not forcedNone, and not a gUFO class."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-lbact-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseActuate.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase moves from idle to forcedOnLoad. The variable is the treatment of actuate on one arc taken from a linkbase list."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-lbact-force a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseActuate.bum" ;
+    ebcov:rodinElement "force" ;
+    ebcov:subject xlink:ActuateAttribute ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "timing∈ActuateKeyword" ;
+    ebcov:guard "timing=actuateOnLoad" ;
+    ebcov:guard "listed∈BOOL" ;
+    ebcov:guard "listed=TRUE" ;
+    ebcov:action "phase ≔ forcedOnLoad" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateAttribute; class: Transition; claim: the arc is in a linkbase list and the effective actuate individual is actuateOnLoad, then phase becomes forcedOnLoad. The sentence is the paragraph in section 5.6 that requires behavior attributes on arc-type elements in linkbase lists to be treated as actuate onLoad, even when another value was specified. This is not the traversal of the linkbase arc and not the onLoad traversal of an ordinary arc. No event class types this occurrence."@en ;
+    rdfs:label "force actuate onLoad"@en .
+
+xlink:EventB-lbact-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseActuate_flag.bum" ;
+    ebcov:rodinElement "forcedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: forcedFlag is the machine view of the forced actuate value. The flag is not a new OWL class."@en ;
+    rdfs:label "forcedFlag"@en .
+
+xlink:EventB-lbact-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseActuate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=forcedOnLoad⇔forcedFlag=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-lbact-force-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseActuate_flag.bum" ;
+    ebcov:rodinElement "force" ;
+    ebcov:refines "force" ;
+    ebcov:subject xlink:ActuateAttribute ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "timing∈ActuateKeyword" ;
+    ebcov:guard "timing=actuateOnLoad" ;
+    ebcov:guard "listed∈BOOL" ;
+    ebcov:guard "listed=TRUE" ;
+    ebcov:action "phase ≔ forcedOnLoad" ;
+    ebcov:action "forcedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateAttribute; class: Transition; claim: the same guards, then phase becomes forcedOnLoad and forcedFlag becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "force actuate flag"@en .

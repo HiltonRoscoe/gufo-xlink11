@@ -1,0 +1,20 @@
+context XlinkShowNew /* ShowKeyword is the five xlink:ShowKeyword individuals and no other. Phase is machine state for a new presentation context. The linking module does not import this file. */
+
+sets
+  ShowKeyword /* new, replace, embed, other, and none. */
+  Phase /* idle or fresh. Not an OWL class. */
+
+constants
+  showNew
+  showReplace
+  showEmbed
+  showOther
+  showNone
+  idle
+  fresh
+
+axioms
+  @show partition(ShowKeyword,{showNew},{showReplace},{showEmbed},{showOther},{showNone}) /* The five show individuals, and no other. */
+  @phases partition(Phase,{idle},{fresh}) /* The two phases are distinct and exhaust Phase. */
+
+end

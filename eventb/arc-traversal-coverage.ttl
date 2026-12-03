@@ -1,0 +1,156 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#arc-traversal-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-arc-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkArcTraversal.buc" ;
+    ebcov:rodinElement "Arc" ;
+    ebcov:subject xlink:Arc ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#Arc; class: Transition; claim: Arc is the carrier of the pair that is followed. The set is xlink:Arc. It stays disjoint from xlink:Traversal."@en ;
+    rdfs:label "Arc"@en .
+
+xlink:EventB-arc-actuate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkArcTraversal.buc" ;
+    ebcov:rodinElement "ActuateKeyword" ;
+    ebcov:subject xlink:ActuateKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Transition; claim: timing is one of the four actuate individuals, and onLoad or onRequest selects the traversal. The set is copied because a guard needs actuateOnLoad and actuateOnRequest. No member is added or dropped. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "ActuateKeyword"@en .
+
+xlink:EventB-arc-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkArcTraversal.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: idle or traversed. Phase is machine state. It is not an OWL class and not a member of TypeKeyword or ActuateKeyword."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-arc-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ArcTraversal.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase moves from idle to traversed. The variable is the phase of one traversal occurrence."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-arc-traverse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ArcTraversal.bum" ;
+    ebcov:rodinElement "traverse" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=idle and arc∈Arc, then phase ≔ traversed. Traversal is defined only for a pair an arc specifies. Without rules, no access is given. A pair the rules leave out is not this event."@en ;
+    rdfs:label "traverse"@en .
+
+xlink:EventB-arc-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traversedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: traversedFlag is the machine view of a followed pair. The flag is not a new OWL class. The arc stays xlink:Arc."@en ;
+    rdfs:label "traversedFlag"@en .
+
+xlink:EventB-arc-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=traversed⇔traversedFlag=TRUE. Gluing invariant. Traversed is exactly a followed pair."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-arc-traverse-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traverse_arc" ;
+    ebcov:refines "traverse" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=idle and arc∈Arc, then phase ≔ traversed and traversedFlag ≔ TRUE. Same enabling as traverse. The flag becomes true as the phase becomes traversed."@en ;
+    rdfs:label "traverse arc"@en .
+
+xlink:EventB-arc-onload a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traverse_onLoad" ;
+    ebcov:refines "traverse" ;
+    ebcov:subject xlink:ActuateKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:guard "timing∈ActuateKeyword" ;
+    ebcov:guard "timing=actuateOnLoad" ;
+    ebcov:guard "loaded∈BOOL" ;
+    ebcov:guard "loaded=TRUE" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Transition; claim: timing=actuateOnLoad and the starting resource is loaded, then phase becomes traversed. onLoad traverses when the starting resource is loaded. other and none are not this guard."@en ;
+    rdfs:label "traverse onLoad"@en .
+
+xlink:EventB-arc-onrequest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traverse_onRequest" ;
+    ebcov:refines "traverse" ;
+    ebcov:subject xlink:ActuateKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:guard "timing∈ActuateKeyword" ;
+    ebcov:guard "timing=actuateOnRequest" ;
+    ebcov:guard "loaded∈BOOL" ;
+    ebcov:guard "loaded=TRUE" ;
+    ebcov:guard "requested∈BOOL" ;
+    ebcov:guard "requested=TRUE" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Transition; claim: timing=actuateOnRequest, the starting resource is loaded, and a request has been made, then phase becomes traversed. onRequest traverses only on a post-loading request. The click that initiates a simple-link traversal is this sentence."@en ;
+    rdfs:label "traverse onRequest"@en .
+
+xlink:EventB-arc-href a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traverse_href" ;
+    ebcov:refines "traverse" ;
+    ebcov:subject xlink:SimpleLink ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:guard "href∈BOOL" ;
+    ebcov:guard "href=TRUE" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#SimpleLink; class: Transition; claim: an href is present, then phase becomes traversed. A simple link with no href is untraversable. Absence is the boolean guard, not a second href class."@en ;
+    rdfs:label "traverse href"@en .
+
+xlink:EventB-arc-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ArcTraversal_flag.bum" ;
+    ebcov:rodinElement "traverse_count" ;
+    ebcov:refines "traverse" ;
+    ebcov:subject xlink:ExtendedLink ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "arc∈Arc" ;
+    ebcov:guard "enough∈BOOL" ;
+    ebcov:guard "enough=TRUE" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Transition; claim: at least two participating resources, then phase becomes traversed. Fewer than two participating resources leaves the link untraversable. The count is a boolean, not an arithmetic variant."@en ;
+    rdfs:label "traverse count"@en .

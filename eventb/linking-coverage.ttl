@@ -1,0 +1,376 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-owl-link a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:Link ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#Link; class: Classification; claim: a link is a relator that mediates at least two participating resources. The linking element is not the link. Hyperlink is a role, ParticipatingResource is a category, and RemoteResource is a kind. The classes stay disjoint as declared."@en ;
+    rdfs:label "link"@en .
+
+xlink:EventB-owl-traversal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:Arc ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#Arc; class: Classification; claim: a traversal starts from one participating resource and ends at another, and an arc specifies that pair. Opposite arcs are not going back. The enabling law is the traversal machine. This row is the classification."@en ;
+    rdfs:label "traversal and arc"@en .
+
+xlink:EventB-owl-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ExtendedLink ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Classification; claim: local and remote resources, and outbound, inbound, and third-party arcs, are roles of the link. A linkbase is a role of a document. The direction is not a phase."@en ;
+    rdfs:label "direction"@en .
+
+xlink:EventB-owl-markup a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:LinkingElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#LinkingElement; class: Classification; claim: a conforming element has one of the seven type values, or no type and the simple constraints, and no other XLink attribute. The keyword list is the enumeration. The CharMod requirement is recorded separately because that ontology is not imported."@en ;
+    rdfs:label "markup conformance"@en .
+
+xlink:EventB-owl-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:XLinkApplication ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#XLinkApplication; class: Classification; claim: an application interprets conforming documents, and an infoset equivalent is the same rule. The infoset is not a carrier. Namespaces in XML is not imported and is not restated."@en ;
+    rdfs:label "application"@en .
+
+xlink:EventB-owl-full a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:FullConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#FullConformance; class: Classification; claim: full conformance observes every must, and any should or may it chooses, in the prescribed way. The choice of which optional rules to observe is part of the constraint. FullConformance and SimpleConformance are not declared disjoint, and this row does not add that."@en ;
+    rdfs:label "full conformance"@en .
+
+xlink:EventB-owl-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:XLinkNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#XLinkNamespace; class: Classification; claim: the XLink namespace is http://www.w3.org/1999/xlink, and the reserved attributes and elements are that constraint. XLinkNamespace is not a URI class. xmlns has no Event-B model and is not imported, so the namespace binding is not restated. The href-without-type law is the type-default machine."@en ;
+    rdfs:label "namespace"@en .
+
+xlink:EventB-owl-extended a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ExtendedLink ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Classification; claim: an extended link is a relator whose children are the locator, arc, resource, and title elements, and role and title are properties of the whole link. Subelement conformance is the child kinds. Title precedence is recorded separately."@en ;
+    rdfs:label "extended link"@en .
+
+xlink:EventB-owl-resource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ResourceElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ResourceElement; class: Classification; claim: a resource-type element is the local participating resource, and its content has no XLink-specified relationship to the link. The element stays distinct from the remote resource."@en ;
+    rdfs:label "local resource"@en .
+
+xlink:EventB-owl-locator a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:LocatorElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#LocatorElement; class: Classification; claim: a locator addresses a remote resource and is not that resource. The address is hasHref. The resource stays a separate individual."@en ;
+    rdfs:label "locator"@en .
+
+xlink:EventB-owl-arc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ArcElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ArcElement; class: Classification; claim: an arc element indicates an arc and is not the arc or the traversal. One arc element denotes many pairs, including a self-pair, as a shape of co-existing locators. No Arc Duplication is uniqueness of co-existing from and to pairs. The same label means individual locators, not an aggregate. The missing-label assignment is recorded because the checker rejects it."@en ;
+    rdfs:label "arc element"@en .
+
+xlink:EventB-owl-title a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:TitleElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TitleElement; class: Classification; claim: a title-type element provides a human-readable label and is not a participating resource. Which title is presented is recorded separately."@en ;
+    rdfs:label "title element"@en .
+
+xlink:EventB-owl-linkbase-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:linkbaseArcRole ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#linkbaseArcRole; class: Classification; claim: the linkbase arc role is that one IRI, and the ending resource of such an arc must be an XML document. The role is not an enumeration. The extraction behavior is the linkbase-extract machine."@en ;
+    rdfs:label "linkbase role"@en .
+
+xlink:EventB-owl-simple a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:SimpleLink ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#SimpleLink; class: Classification; claim: a simple link mediates exactly two resources, one local element and one remote resource, through one outbound arc, and is disjoint from an extended link. It is shorthand for an extended link and still a different class. The features a simple link lacks stay absent. The untraversable-without-href law is the traverse_href refinement."@en ;
+    rdfs:label "simple link"@en .
+
+xlink:EventB-owl-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:TypeKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TypeKeyword; class: Enumeration; claim: simple, extended, locator, arc, resource, title, and none. The seven individuals and no other. The missing-type default is the type-default machine."@en ;
+    rdfs:label "type keywords"@en .
+
+xlink:EventB-owl-href a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:HrefAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#HrefAttribute; class: Classification; claim: hasHref ranges over iri:IRI, and the attribute is not the IRI and not a URI class. The functional link stays. Resolution of the IRI is not restated."@en ;
+    rdfs:label "href"@en .
+
+xlink:EventB-owl-base a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:HrefAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#HrefAttribute; class: Shape; claim: the reference and its base are present together. XML Base and RFC 3986 compute the absolute form before use. That method changes components the URI ontology does not declare, and gufo-xmlbase and gufo-rfc3987-iri have no Event-B model to refine. The shape is not a phase."@en ;
+    rdfs:label "base"@en .
+
+xlink:EventB-owl-semantic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:RoleAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#RoleAttribute; class: Classification; claim: role, arcrole, and title are the semantic attributes, and role and arcrole values are absolute IRIs. hasRole and hasArcrole range over iri:IRI. A relative value is outside that range. The title uses are recorded separately."@en ;
+    rdfs:label "semantic attributes"@en .
+
+xlink:EventB-owl-behavior-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ShowAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowAttribute; class: Classification; claim: show and actuate are optional on simple-type and arc-type elements. Where the attributes may appear is the classification. The linkbase-list override is the linkbase-show and linkbase-actuate machines. 5.6 is not a coverage leaf; the carriers are addressed by 5.6.1 and 5.6.2."@en ;
+    rdfs:label "behavior attributes"@en .
+
+xlink:EventB-owl-show a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Enumeration; claim: new, replace, embed, other, and none. The five individuals and no other. new and replace are the two traversal machines. embed, other, and none are recorded."@en ;
+    rdfs:label "show keywords"@en .
+
+xlink:EventB-owl-actuate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:ActuateKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Enumeration; claim: onLoad, onRequest, other, and none. The four individuals and no other. The timing laws are the traversal refinements. other and none are recorded."@en ;
+    rdfs:label "actuate keywords"@en .
+
+xlink:EventB-owl-label a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xlink:FromAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#FromAttribute; class: Shape; claim: from and to equal some label on a direct child locator or resource of the same extended element. The correspondence is co-existing attributes, not a phase. LabelAttribute, FromAttribute, and ToAttribute stay modes. The NCName lexical constraint is recorded because the XML name class is not imported."@en ;
+    rdfs:label "label correspondence"@en .
+
+xlink:EventB-rec-goals a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 1.1, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. The design goals name no after-state."@en ;
+    rdfs:label "goals"@en .
+
+xlink:EventB-rec-highlight a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An application might highlight or scroll. Those are examples, and the text does not force one after-state."@en ;
+    rdfs:label "highlight"@en .
+
+xlink:EventB-rec-2119 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3 is the RFC 2119 citation. No class carries it, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking."@en ;
+    rdfs:label "RFC 2119"@en .
+
+xlink:EventB-rec-deps a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml# and https://hiltonroscoe.com/ns/gufo/xmlns# and https://hiltonroscoe.com/ns/gufo/charmod#. Processing depends on XML, Namespaces, and CharMod, and the linking module does not import them. XML Base and IRI are imported, and their Event-B models do not exist to restate. The XML 1.0 machines at 7cf79420a84b4269eefcb16cccf55d3fd5778bee are not imported by this module."@en ;
+    rdfs:label "processing dependencies"@en .
+
+xlink:EventB-rec-charmod a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/charmod#. Markup and full conformance must conform to CharMod. That ontology is not imported, so the conformance steps are not restated."@en ;
+    rdfs:label "CharMod"@en .
+
+xlink:EventB-rec-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#SimpleConformance; class: Undetermined; claim: unresolved. An application may ignore any link whose type is not simple. The text permits the choice and does not force one after-state."@en ;
+    rdfs:label "may ignore"@en .
+
+xlink:EventB-rec-usage a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 4.1, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. The attribute-usage table is not given a machine."@en ;
+    rdfs:label "attribute usage"@en .
+
+xlink:EventB-rec-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 4.2, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. The content-model table is not given a machine."@en ;
+    rdfs:label "content models"@en .
+
+xlink:EventB-rec-defaulting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Parsers are not required to read the external subset, so attribute defaulting has no single after-state. The XML rule is not restated."@en ;
+    rdfs:label "attribute defaulting"@en .
+
+xlink:EventB-rec-schemas a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Schemas may tighten the content models. No single after-state is required."@en ;
+    rdfs:label "schemas"@en .
+
+xlink:EventB-rec-conflict a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#LinkingElement; class: Undetermined; claim: unresolved. Conflicting host-markup semantics are undefined. The href-without-type rule is the type-default machine, not this sentence."@en ;
+    rdfs:label "conflicting semantics"@en .
+
+xlink:EventB-rec-title-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TitleElement; class: Undetermined; claim: unresolved. XLink specifies no precedence between the title attribute and title-type elements."@en ;
+    rdfs:label "title precedence"@en .
+
+xlink:EventB-rec-generated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.1" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ResourceElement; class: Undetermined; claim: unresolved. A local resource or a simple link typically generates content so the user can initiate traversal. Typically is not required, so no after-state is forced."@en ;
+    rdfs:label "generated content"@en .
+
+xlink:EventB-rec-from-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#FromAttribute; class: Transition; claim: from ≔ locatorLabel ∪ resourceLabel. A missing from or to stands for all labels on locator and resource children of that extended element. EventBText rejects ∪, so the assignment is not weakened to a boolean or to a single label."@en ;
+    rdfs:label "missing from"@en .
+
+xlink:EventB-rec-noarc-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#Arc; class: Transition; claim: from ≔ locatorLabel ∪ resourceLabel. An extended element with no arc-type children is a different enabling of the same rejected shape: the missing element, not a missing attribute. EventBText rejects ∪, so that all-pairs reading is not weakened to one boolean."@en ;
+    rdfs:label "no arc element"@en .
+
+xlink:EventB-rec-higher a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; class: Undetermined; claim: unresolved. A higher-level application may do traversals that are not XLink. The text permits them and does not force one after-state."@en ;
+    rdfs:label "higher-level traversal"@en .
+
+xlink:EventB-rec-which-title a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TitleElement; class: Undetermined; claim: unresolved. Which title to present may use xml:lang and other context. No single title is required."@en ;
+    rdfs:label "which title"@en .
+
+xlink:EventB-rec-retrieved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Transition; claim: retrieved ≔ retrieved ∪ {link}. An application should maintain a list of extended links retrieved and should not retrieve a duplicate when a cycle exists. EventBText rejects ∪, so the list is not weakened to the extraction boolean."@en ;
+    rdfs:label "retrieved links"@en .
+
+xlink:EventB-rec-limit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Undetermined; claim: unresolved. An application may choose to limit the number of linkbase steps. The text permits the choice and does not force one bound."@en ;
+    rdfs:label "step limit"@en .
+
+xlink:EventB-rec-portion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ExtendedLink; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. Only extended links completely contained in an XPointer range or string range are considered. The portion is outside the closure."@en ;
+    rdfs:label "portion"@en .
+
+xlink:EventB-rec-silent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#HrefAttribute; class: Undetermined; claim: unresolved. A URI-syntax library should not recover silently. The text names no single report, and RFC 3986 component recovery is not restated."@en ;
+    rdfs:label "silent recovery"@en .
+
+xlink:EventB-rec-fragment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#HrefAttribute; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. A fragment identifier is interpreted as the successor of RFC 3023, and XPointer is the fragment language named for that. XPointer is not imported."@en ;
+    rdfs:label "fragment"@en .
+
+xlink:EventB-rec-title-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#TitleAttribute; class: Undetermined; claim: unresolved. A title may be a table of links, help text, or an accessibility aid. No one of those is required."@en ;
+    rdfs:label "title use"@en .
+
+xlink:EventB-rec-embed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Undetermined; claim: unresolved. show embed is application dependent, and the behavior when embedding an XML ending resource is not defined. Embed does not permanently transform the starting resource, and that note is part of this undetermined sentence."@en ;
+    rdfs:label "embed"@en .
+
+xlink:EventB-rec-show-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Undetermined; claim: unresolved. show other and show none leave the traversal behavior unconstrained. They are not given an after-state, and show none is not merged with type none."@en ;
+    rdfs:label "show other and none"@en .
+
+xlink:EventB-rec-split a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Undetermined; claim: unresolved. Behavior for non-contiguous ending locations is unconstrained. The split is not given an after-state."@en ;
+    rdfs:label "non-contiguous"@en .
+
+xlink:EventB-rec-actuate-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ActuateKeyword; class: Undetermined; claim: unresolved. actuate other and actuate none leave the timing unconstrained. They are not guards of the onLoad or onRequest refinements."@en ;
+    rdfs:label "actuate other and none"@en .
+
+xlink:EventB-rec-multi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Undetermined; claim: unresolved. Several arcs with show replace and actuate onLoad on one starting resource have unconstrained behavior. The onLoad refinement is not weakened to cover that case."@en ;
+    rdfs:label "multiple replace"@en .
+
+xlink:EventB-rec-ncname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#LabelAttribute; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. label, from, and to are NCNames. The XML name class is not in the closure. The sibling-label correspondence stays the shape row."@en ;
+    rdfs:label "NCName"@en .
+
+xlink:EventB-rec-a1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix A.1 is the XML 1.0 DTD. No class carries A.1, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. It adds no construct."@en ;
+    rdfs:label "DTD"@en .
+
+xlink:EventB-rec-a2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix A.2 is the XML Schema. No class carries A.2, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. It adds no construct."@en ;
+    rdfs:label "schema"@en .
+
+xlink:EventB-rec-b a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix B is the sample. No class carries B, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking. The sample is not a law."@en ;
+    rdfs:label "sample"@en .
+
+xlink:EventB-rec-c a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix C is the comparison with XLink 1.0. No class carries C, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking."@en ;
+    rdfs:label "comparison"@en .
+
+xlink:EventB-rec-d a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix D is the references. No class carries D, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking."@en ;
+    rdfs:label "references"@en .
+
+xlink:EventB-rec-e a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix E is the acknowledgments. No class carries E, and no closure document is https://hiltonroscoe.com/ns/gufo/xlink# and https://hiltonroscoe.com/ns/gufo/xlink#linking."@en ;
+    rdfs:label "acknowledgments"@en .
