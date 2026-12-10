@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xlink11",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "linking": "linking.ttl"
+  }
+}
