@@ -1,0 +1,20 @@
+context XlinkArcTraversal /* Carriers for one traversal. Arc is xlink:Arc. ActuateKeyword is the four xlink:ActuateKeyword individuals and no other. Phase is machine state and is not a gUFO class. The linking module does not import this file. */
+
+sets
+  Arc /* Individuals of xlink:Arc. The arc stays distinct from xlink:Traversal. */
+  ActuateKeyword /* onLoad, onRequest, other, and none. */
+  Phase /* idle or traversed. Not an OWL class. */
+
+constants
+  actuateOnLoad
+  actuateOnRequest
+  actuateOther
+  actuateNone
+  idle
+  traversed
+
+axioms
+  @actuate partition(ActuateKeyword,{actuateOnLoad},{actuateOnRequest},{actuateOther},{actuateNone}) /* The four actuate individuals, and no other. */
+  @phases partition(Phase,{idle},{traversed}) /* The two phases are distinct and exhaust Phase. */
+
+end

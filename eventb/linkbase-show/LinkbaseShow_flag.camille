@@ -1,0 +1,37 @@
+machine LinkbaseShow_flag /* Superposition. phase is retained. forcedFlag is true exactly when the phase is forcedNone. */
+
+refines LinkbaseShow
+
+sees XlinkLinkbaseShow
+
+variables
+  phase /* Retained from LinkbaseShow. */
+  forcedFlag /* The effective show value has been treated as none. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag forcedFlag∈BOOL
+  @glue phase=forcedNone⇔forcedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag forcedFlag ≔ FALSE
+  end
+
+  event force /* Same guards as the abstract event. Sets the flag as show is treated as none. */
+  refines force
+  any show listed
+  where
+  @grd_phase phase=idle
+  @grd_show show∈ShowKeyword
+  @grd_none show=showNone
+  @grd_listed listed∈BOOL
+  @grd_inList listed=TRUE
+  then
+  @act_phase phase ≔ forcedNone
+  @act_flag forcedFlag ≔ TRUE
+  end
+
+end

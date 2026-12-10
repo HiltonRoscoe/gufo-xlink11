@@ -1,0 +1,78 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#show-new-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-show-new-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkShowNew.buc" ;
+    ebcov:rodinElement "ShowKeyword" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show is one of the five individuals, and showNew selects a new presentation context. The set is copied because the guard needs showNew. No member is added or dropped. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "ShowKeyword"@en .
+
+xlink:EventB-show-new-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkShowNew.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: idle or fresh. fresh is a new presentation context. It is not the traversed after-state and not a gUFO class."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-show-new-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ShowNew.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase moves from idle to fresh. The variable is the presentation phase of one show=new traversal."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-show-new-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ShowNew.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showNew" ;
+    ebcov:action "phase ≔ fresh" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show=showNew, then phase becomes fresh. The ending resource is loaded in a new presentation context. A window, frame, or pane is an example of that one context, not a separate after-state."@en ;
+    rdfs:label "present new"@en .
+
+xlink:EventB-show-new-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "freshContext" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: freshContext is the machine view of a new presentation context. The flag is not a new OWL class."@en ;
+    rdfs:label "freshContext"@en .
+
+xlink:EventB-show-new-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: none; class: Transition; claim: phase=fresh⇔freshContext=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-show-new-present-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:refines "present" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showNew" ;
+    ebcov:action "phase ≔ fresh" ;
+    ebcov:action "freshContext ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xlink#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: show=showNew, then phase becomes fresh and freshContext becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "present new flag"@en .

@@ -1,0 +1,35 @@
+machine ShowNew_flag /* Superposition. phase is retained. freshContext is true exactly when the phase is fresh. */
+
+refines ShowNew
+
+sees XlinkShowNew
+
+variables
+  phase /* Retained from ShowNew. */
+  freshContext /* The ending resource was loaded in a new context. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag freshContext∈BOOL
+  @glue phase=fresh⇔freshContext=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag freshContext ≔ FALSE
+  end
+
+  event present /* Same guards as the abstract event. Sets the flag as the context becomes fresh. */
+  refines present
+  any show
+  where
+  @grd_phase phase=idle
+  @grd_show show∈ShowKeyword
+  @grd_new show=showNew
+  then
+  @act_phase phase ≔ fresh
+  @act_flag freshContext ≔ TRUE
+  end
+
+end

@@ -1,0 +1,82 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#linkbase-show-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XLink 1.1 Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xlink:EventB-lbshow-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkLinkbaseShow.buc" ;
+    ebcov:rodinElement "ShowKeyword" ;
+    ebcov:subject xlink:ShowKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowKeyword; class: Transition; claim: the effective show individual is showNone. The set is copied because the witness guard needs showNone. No member is added or dropped. show none is not type none. The enumeration itself stays the left-in-OWL row."@en ;
+    rdfs:label "ShowKeyword"@en .
+
+xlink:EventB-lbshow-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XlinkLinkbaseShow.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle or forcedNone. forcedNone is the effective show value. It is not the individual showNone and not a gUFO class."@en ;
+    rdfs:label "Phase"@en .
+
+xlink:EventB-lbshow-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseShow.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase moves from idle to forcedNone. The variable is the treatment of show on one arc taken from a linkbase list."@en ;
+    rdfs:label "phase"@en .
+
+xlink:EventB-lbshow-force a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkbaseShow.bum" ;
+    ebcov:rodinElement "force" ;
+    ebcov:subject xlink:ShowAttribute ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showNone" ;
+    ebcov:guard "listed∈BOOL" ;
+    ebcov:guard "listed=TRUE" ;
+    ebcov:action "phase ≔ forcedNone" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowAttribute; class: Transition; claim: the arc is in a linkbase list and the effective show individual is showNone, then phase becomes forcedNone. The sentence is the paragraph in section 5.6 that requires behavior attributes on arc-type elements in linkbase lists to be treated as show none, even when another value was specified. The witness does not read a previous value, so the sentence is not weakened to only when the attribute was already none. No event class types this occurrence."@en ;
+    rdfs:label "force show none"@en .
+
+xlink:EventB-lbshow-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseShow_flag.bum" ;
+    ebcov:rodinElement "forcedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: forcedFlag is the machine view of the forced show value. The flag is not a new OWL class."@en ;
+    rdfs:label "forcedFlag"@en .
+
+xlink:EventB-lbshow-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseShow_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=forcedNone⇔forcedFlag=TRUE. Gluing invariant."@en ;
+    rdfs:label "glue"@en .
+
+xlink:EventB-lbshow-force-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkbaseShow_flag.bum" ;
+    ebcov:rodinElement "force" ;
+    ebcov:refines "force" ;
+    ebcov:subject xlink:ShowAttribute ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "show∈ShowKeyword" ;
+    ebcov:guard "show=showNone" ;
+    ebcov:guard "listed∈BOOL" ;
+    ebcov:guard "listed=TRUE" ;
+    ebcov:action "phase ≔ forcedNone" ;
+    ebcov:action "forcedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xlink#ShowAttribute; class: Transition; claim: the same guards, then phase becomes forcedNone and forcedFlag becomes true. Same enabling as the abstract event."@en ;
+    rdfs:label "force show flag"@en .

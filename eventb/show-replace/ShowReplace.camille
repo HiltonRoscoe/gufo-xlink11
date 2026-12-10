@@ -1,0 +1,27 @@
+machine ShowReplace /* Abstract machine for xlink:Traversal when show is replace. The ending resource is loaded in the same presentation context as the starting resource. fresh is a different after-state and is not refined into this machine. */
+
+sees XlinkShowReplace
+
+variables
+  phase /* Current presentation phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event present /* show replace reuses the context in which the starting resource was loaded. */
+  any show
+  where
+  @grd_phase phase=idle
+  @grd_show show∈ShowKeyword
+  @grd_replace show=showReplace
+  then
+  @act_phase phase ≔ same
+  end
+
+end

@@ -1,0 +1,13 @@
+context XlinkLinkbaseExtract /* Phase is machine state for loading one linkbase arc. The linkbase arc role stays the individual xlink:linkbaseArcRole. The linking module does not import this file. */
+
+sets
+  Phase /* idle or extracted. Not an OWL class. */
+
+constants
+  idle
+  extracted
+
+axioms
+  @phases partition(Phase,{idle},{extracted}) /* The two phases are distinct and exhaust Phase. */
+
+end

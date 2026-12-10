@@ -1,0 +1,37 @@
+machine LinkbaseActuate_flag /* Superposition. phase is retained. forcedFlag is true exactly when the phase is forcedOnLoad. */
+
+refines LinkbaseActuate
+
+sees XlinkLinkbaseActuate
+
+variables
+  phase /* Retained from LinkbaseActuate. */
+  forcedFlag /* The effective actuate value has been treated as onLoad. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag forcedFlag∈BOOL
+  @glue phase=forcedOnLoad⇔forcedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag forcedFlag ≔ FALSE
+  end
+
+  event force /* Same guards as the abstract event. Sets the flag as actuate is treated as onLoad. */
+  refines force
+  any timing listed
+  where
+  @grd_phase phase=idle
+  @grd_timing timing∈ActuateKeyword
+  @grd_onLoad timing=actuateOnLoad
+  @grd_listed listed∈BOOL
+  @grd_inList listed=TRUE
+  then
+  @act_phase phase ≔ forcedOnLoad
+  @act_flag forcedFlag ≔ TRUE
+  end
+
+end

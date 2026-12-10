@@ -1,0 +1,19 @@
+name: eventb
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: eventb-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  eventb:
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@main
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}

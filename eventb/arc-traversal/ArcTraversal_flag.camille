@@ -1,0 +1,92 @@
+machine ArcTraversal_flag /* Superposition. phase is retained. traversedFlag is the machine view of the pair having been followed. The gluing invariant is phase = traversed exactly when traversedFlag is TRUE. */
+
+refines ArcTraversal
+
+sees XlinkArcTraversal
+
+variables
+  phase /* Retained from ArcTraversal. */
+  traversedFlag /* The pair has been followed. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag traversedFlag∈BOOL
+  @glue phase=traversed⇔traversedFlag=TRUE /* Gluing invariant. Traversed is exactly a followed pair. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag traversedFlag ≔ FALSE
+  end
+
+  event traverse_arc /* The arc sentence, with the flag. A pair the rules leave out is not this event. */
+  refines traverse
+  any arc
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedFlag ≔ TRUE
+  end
+
+  event traverse_onLoad /* onLoad traverses when the starting resource is loaded. other and none stay out. */
+  refines traverse
+  any arc timing loaded
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  @grd_timing timing∈ActuateKeyword
+  @grd_onLoad timing=actuateOnLoad
+  @grd_loaded loaded∈BOOL
+  @grd_isLoaded loaded=TRUE
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedFlag ≔ TRUE
+  end
+
+  event traverse_onRequest /* onRequest traverses only on a post-loading request. */
+  refines traverse
+  any arc timing loaded requested
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  @grd_timing timing∈ActuateKeyword
+  @grd_onRequest timing=actuateOnRequest
+  @grd_loaded loaded∈BOOL
+  @grd_isLoaded loaded=TRUE
+  @grd_requested requested∈BOOL
+  @grd_isRequested requested=TRUE
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedFlag ≔ TRUE
+  end
+
+  event traverse_href /* A simple link with no href is untraversable. */
+  refines traverse
+  any arc href
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  @grd_href href∈BOOL
+  @grd_hasHref href=TRUE
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedFlag ≔ TRUE
+  end
+
+  event traverse_count /* Fewer than two participating resources leaves the link untraversable. */
+  refines traverse
+  any arc enough
+  where
+  @grd_phase phase=idle
+  @grd_arc arc∈Arc
+  @grd_enough enough∈BOOL
+  @grd_hasPair enough=TRUE
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedFlag ≔ TRUE
+  end
+
+end

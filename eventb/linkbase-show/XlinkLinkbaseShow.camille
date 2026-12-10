@@ -1,0 +1,20 @@
+context XlinkLinkbaseShow /* ShowKeyword is the five xlink:ShowKeyword individuals and no other. Phase is machine state for the show value forced on an arc taken from a linkbase list. The linking module does not import this file. */
+
+sets
+  ShowKeyword /* new, replace, embed, other, and none. */
+  Phase /* idle or forcedNone. Not an OWL class. */
+
+constants
+  showNew
+  showReplace
+  showEmbed
+  showOther
+  showNone
+  idle
+  forcedNone
+
+axioms
+  @show partition(ShowKeyword,{showNew},{showReplace},{showEmbed},{showOther},{showNone}) /* The five show individuals, and no other. */
+  @phases partition(Phase,{idle},{forcedNone}) /* The two phases are distinct and exhaust Phase. */
+
+end
